@@ -2,13 +2,14 @@
 #define I2CM_H
 
 #include "serialinterface.h"
+#include "chartsmanager.h"
 #include <QSerialPort>
 #include <QSemaphore>
 
 class I2CM : public SerialInterface
 {
 public:
-    I2CM();
+    I2CM(ChartsManager *chartManager);
 
     bool connect(const QString &port, int baudRate) override;
     void disconnect() override;
@@ -21,7 +22,9 @@ public:
     long getSpeed() const override;
     QSerialPort* getSerial() const;
     // --- Parsing ---
-    void parseData(const QString &line);
+    void parseData(const QVector<quint8> &line);
+private:
+    ChartsManager *m_chartManager = nullptr;
 };
 
 #endif // I2CM_H

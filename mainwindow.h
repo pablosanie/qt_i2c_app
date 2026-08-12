@@ -9,7 +9,8 @@
 #include <QSerialPortInfo>
 #include <QTimer>
 #include <QRandomGenerator>
-
+#include "chartsmanager.h"
+#include "i2cm.h"
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -28,5 +29,7 @@ public:
 private:
     Ui::MainWindow *ui;
     QTimer *m_timer;
+    ChartsManager *m_chart;
+    I2CM m_i2cManager;
 };
 #endif // MAINWINDOW_H
