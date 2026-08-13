@@ -13,20 +13,20 @@ class ChartsManager : public QObject
 public:
     ChartsManager(QWidget *parent = nullptr);
     ~ChartsManager();
-    void setupChart();
+    void setupChart(QChartView *chartView);
     void updateData(qint64 timer);
-    void setX(qint32 x);
-    void setY(qint32 y);
-    void setZ(qint32 z);
-protected:
+    void setX(double x);
+    void setY(double y);
+    void setZ(double z);
+private:
     QChart *m_chart;
     QLineSeries *m_series_x;
     QLineSeries *m_series_y;
     QLineSeries *m_series_z;
     qint32 m_size;
-    qint32 m_x;
-    qint32 m_y;
-    qint32 m_z;
+    double m_x;
+    double m_y;
+    double m_z;
 };
 
 #endif // CHARTSMANAGER_H

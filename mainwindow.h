@@ -9,8 +9,11 @@
 #include <QSerialPortInfo>
 #include <QTimer>
 #include <QRandomGenerator>
+#include <QChartView>
 #include "chartsmanager.h"
 #include "i2cm.h"
+
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -26,10 +29,23 @@ public:
     ~MainWindow() override;
     void populatePorts(); // populating COM ports
 
+    // --- Getters ---
+    qint64 getTimeCounter();
+    int getBaudrate();
 private:
     Ui::MainWindow *ui;
     QTimer *m_timer;
-    ChartsManager *m_chart;
+    qint64 m_timeCounter;
+    int m_baudRate;
+    quint8 m_address;
+    ChartsManager *m_chartsManager;
     I2CM m_i2cManager;
+    // --- UI ---
+
+private slots:
+    void onTimer();
+    void onConnectClicked();
+    void onBaudrateBoxChanged(int value);
+    void onAddressBoxChanged(int value);
 };
 #endif // MAINWINDOW_H

@@ -3,6 +3,7 @@
 
 #include <QString>
 #include <QByteArray>
+#include <QSerialPort>
 
 class SerialInterface {
 public:
@@ -13,10 +14,13 @@ public:
     virtual void sendData(const QByteArray &data) = 0;
 
     /* Getters */
-    virtual long getByteCount() const = 0;
-    virtual long getOverflowCount() const = 0;
-    virtual long getBufferedCount() const = 0;
-    virtual long getSpeed() const = 0;
+    // virtual long getByteCount() const = 0;
+    // virtual long getOverflowCount() const = 0;
+    // virtual long getBufferedCount() const = 0;
+    // virtual long getSpeed() const = 0;
+    virtual QSerialPort* getSerial() const;
+protected:
+    QSerialPort *m_serial;
 };
 
 #endif // SERIALINTERFACE_H
