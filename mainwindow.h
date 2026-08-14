@@ -12,6 +12,7 @@
 #include <QChartView>
 #include "chartsmanager.h"
 #include "i2cm.h"
+#include "toolbar.h"
 
 
 QT_BEGIN_NAMESPACE
@@ -32,15 +33,21 @@ public:
     // --- Getters ---
     qint64 getTimeCounter();
     int getBaudrate();
+    QToolBar* createToolBar();
+
+    // --- Setters ---
+    void setBaudrate(int value);
 private:
+    // --- UI ---
     Ui::MainWindow *ui;
+    ToolBar *m_toolBar;
+
     QTimer *m_timer;
     qint64 m_timeCounter;
     int m_baudRate;
     quint8 m_address;
     ChartsManager *m_chartsManager;
     I2CM m_i2cManager;
-    // --- UI ---
 
 private slots:
     void onTimer();

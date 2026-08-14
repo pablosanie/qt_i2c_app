@@ -16,11 +16,14 @@
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QLineEdit>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QPushButton>
+#include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QSpinBox>
 #include <QtWidgets/QStatusBar>
+#include <QtWidgets/QTextBrowser>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
@@ -31,16 +34,22 @@ class Ui_MainWindow
 public:
     QWidget *centralwidget;
     QGridLayout *gridLayout;
-    QVBoxLayout *verticalLayout;
-    QHBoxLayout *horizontalLayout_2;
-    QLabel *label;
-    QSpinBox *addressBox;
+    QVBoxLayout *verticalLayout_2;
     QHBoxLayout *horizontalLayout_3;
     QLabel *label_2;
     QSpinBox *baudrateBox;
+    QHBoxLayout *horizontalLayout_2;
+    QLabel *label;
+    QSpinBox *addressBox;
     QHBoxLayout *horizontalLayout;
     QComboBox *portComboBox;
     QPushButton *connectButton;
+    QTextBrowser *textBrowser;
+    QSpacerItem *verticalSpacer;
+    QHBoxLayout *horizontalLayout_4;
+    QLabel *label_3;
+    QLineEdit *commandObject;
+    QPushButton *cmdSendButton;
     QChartView *chart;
     QMenuBar *menubar;
     QStatusBar *statusbar;
@@ -54,25 +63,9 @@ public:
         centralwidget->setObjectName("centralwidget");
         gridLayout = new QGridLayout(centralwidget);
         gridLayout->setObjectName("gridLayout");
-        verticalLayout = new QVBoxLayout();
-        verticalLayout->setObjectName("verticalLayout");
-        horizontalLayout_2 = new QHBoxLayout();
-        horizontalLayout_2->setObjectName("horizontalLayout_2");
-        label = new QLabel(centralwidget);
-        label->setObjectName("label");
-
-        horizontalLayout_2->addWidget(label);
-
-        addressBox = new QSpinBox(centralwidget);
-        addressBox->setObjectName("addressBox");
-        addressBox->setMinimum(153);
-        addressBox->setMaximum(255);
-
-        horizontalLayout_2->addWidget(addressBox);
-
-
-        verticalLayout->addLayout(horizontalLayout_2);
-
+        verticalLayout_2 = new QVBoxLayout();
+        verticalLayout_2->setSpacing(5);
+        verticalLayout_2->setObjectName("verticalLayout_2");
         horizontalLayout_3 = new QHBoxLayout();
         horizontalLayout_3->setObjectName("horizontalLayout_3");
         label_2 = new QLabel(centralwidget);
@@ -89,10 +82,24 @@ public:
         horizontalLayout_3->addWidget(baudrateBox);
 
 
-        verticalLayout->addLayout(horizontalLayout_3);
+        verticalLayout_2->addLayout(horizontalLayout_3);
+
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        label = new QLabel(centralwidget);
+        label->setObjectName("label");
+
+        horizontalLayout_2->addWidget(label);
+
+        addressBox = new QSpinBox(centralwidget);
+        addressBox->setObjectName("addressBox");
+        addressBox->setMinimum(153);
+        addressBox->setMaximum(255);
+
+        horizontalLayout_2->addWidget(addressBox);
 
 
-        gridLayout->addLayout(verticalLayout, 0, 2, 1, 1);
+        verticalLayout_2->addLayout(horizontalLayout_2);
 
         horizontalLayout = new QHBoxLayout();
         horizontalLayout->setObjectName("horizontalLayout");
@@ -107,10 +114,53 @@ public:
         horizontalLayout->addWidget(connectButton);
 
 
-        gridLayout->addLayout(horizontalLayout, 1, 0, 1, 1);
+        verticalLayout_2->addLayout(horizontalLayout);
+
+        textBrowser = new QTextBrowser(centralwidget);
+        textBrowser->setObjectName("textBrowser");
+        QSizePolicy sizePolicy(QSizePolicy::Policy::MinimumExpanding, QSizePolicy::Policy::MinimumExpanding);
+        sizePolicy.setHorizontalStretch(0);
+        sizePolicy.setVerticalStretch(0);
+        sizePolicy.setHeightForWidth(textBrowser->sizePolicy().hasHeightForWidth());
+        textBrowser->setSizePolicy(sizePolicy);
+
+        verticalLayout_2->addWidget(textBrowser);
+
+        verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        verticalLayout_2->addItem(verticalSpacer);
+
+        horizontalLayout_4 = new QHBoxLayout();
+        horizontalLayout_4->setObjectName("horizontalLayout_4");
+        label_3 = new QLabel(centralwidget);
+        label_3->setObjectName("label_3");
+
+        horizontalLayout_4->addWidget(label_3);
+
+        commandObject = new QLineEdit(centralwidget);
+        commandObject->setObjectName("commandObject");
+        commandObject->setClearButtonEnabled(false);
+
+        horizontalLayout_4->addWidget(commandObject);
+
+        cmdSendButton = new QPushButton(centralwidget);
+        cmdSendButton->setObjectName("cmdSendButton");
+
+        horizontalLayout_4->addWidget(cmdSendButton);
+
+
+        verticalLayout_2->addLayout(horizontalLayout_4);
+
+
+        gridLayout->addLayout(verticalLayout_2, 1, 0, 1, 1);
 
         chart = new QChartView(centralwidget);
         chart->setObjectName("chart");
+        QSizePolicy sizePolicy1(QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Expanding);
+        sizePolicy1.setHorizontalStretch(0);
+        sizePolicy1.setVerticalStretch(0);
+        sizePolicy1.setHeightForWidth(chart->sizePolicy().hasHeightForWidth());
+        chart->setSizePolicy(sizePolicy1);
 
         gridLayout->addWidget(chart, 0, 1, 2, 1);
 
@@ -131,9 +181,11 @@ public:
     void retranslateUi(QMainWindow *MainWindow)
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
-        label->setText(QCoreApplication::translate("MainWindow", "Address", nullptr));
         label_2->setText(QCoreApplication::translate("MainWindow", "Baudrate", nullptr));
+        label->setText(QCoreApplication::translate("MainWindow", "Address", nullptr));
         connectButton->setText(QCoreApplication::translate("MainWindow", "Connect", nullptr));
+        label_3->setText(QCoreApplication::translate("MainWindow", "CMD", nullptr));
+        cmdSendButton->setText(QCoreApplication::translate("MainWindow", "Send", nullptr));
     } // retranslateUi
 
 };

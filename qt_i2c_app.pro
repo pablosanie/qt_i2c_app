@@ -9,15 +9,19 @@ CONFIG += c++17
 SOURCES += \
     chartsmanager.cpp \
     i2cm.cpp \
+    inputdialog.cpp \
     main.cpp \
     mainwindow.cpp \
-    serialinterface.cpp
+    serialinterface.cpp \
+    toolbar.cpp
 
 HEADERS += \
     chartsmanager.h \
     i2cm.h \
+    inputdialog.h \
     mainwindow.h \
-    serialinterface.h
+    serialinterface.h \
+    toolbar.h
 
 FORMS += \
     mainwindow.ui
