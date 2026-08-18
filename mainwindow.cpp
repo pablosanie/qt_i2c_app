@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "chartsmanager.h"
+#include <QRegularExpression>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -43,6 +44,11 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->connectButton, &QPushButton::clicked, this, &MainWindow::onConnectClicked);
     connect(m_toolBar, &ToolBar::connectRequest,
             this, &MainWindow::onConnectClicked);
+    connect(ui->cmdSendButton, &QPushButton::clicked,
+            this, &MainWindow::onCmdSendClicked);
+
+    connect(&m_i2cManager, &I2CM::dataSent,
+            this, &MainWindow::onDataSent);
 }
 
 MainWindow::~MainWindow()
@@ -64,6 +70,92 @@ void MainWindow::onTimer(){ // timer's updating
     m_chartsManager->updateData(getTimeCounter());
 }
 
+void MainWindow::onDataSent(const QByteArray &data)
+{
+    QString hex;
+    for (int i = 0; i < data.size(); ++i) {
+        hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
+    }
+    ui->textBrowser->append("> " + hex);
+}
+
+QByteArray MainWindow::parseCommandString(const QString &cmd)
+{
+    QByteArray result;
+
+    // Удаляем пробелы
+    QString clean = cmd.simplified();
+    clean.remove(" ");
+
+    // Поддерживаемые форматы:
+    // 1. "98 00 01" → 0x98 0x00 0x01
+    // 2. "0x98 0x00 0x01" → 0x98 0x00 0x01
+    // 3. "980001" → 0x98 0x00 0x01
+
+    if (clean.startsWith("0x")) {
+        // Формат: "0x98 0x00 0x01"
+        QStringList parts = cmd.split(' ', Qt::SkipEmptyParts);
+        for (const QString &part : parts) {
+            bool ok;
+            uint8_t byte = part.toUInt(&ok, 0);  // 0 = автоопределение (0x, 0b, 0o)
+            if (ok) {
+                result.append(static_cast<char>(byte));
+            }
+        }
+    } else if (clean.length() % 2 == 0 && clean.contains(QRegularExpression("^[0-9A-Fa-f]+$"))) {
+        // Формат: "980001" (чистый hex)
+        QByteArray hexData = QByteArray::fromHex(clean.toUtf8());
+        result = hexData;
+    } else {
+        // Формат: "98 00 01" (без 0x)
+        QStringList parts = cmd.split(' ', Qt::SkipEmptyParts);
+        for (const QString &part : parts) {
+            bool ok;
+            uint8_t byte = part.toUInt(&ok, 16);  // Явно hex
+            if (ok) {
+                result.append(static_cast<char>(byte));
+            }
+        }
+    }
+
+    return result;
+}
+
+void MainWindow::onCmdSendClicked()
+{
+    if (!m_i2cManager.isConnected()) {
+        QMessageBox::warning(this, "Ошибка", "Не подключено!");
+        return;
+    }
+
+    QString cmdText = ui->commandObject->text();
+    if (cmdText.isEmpty()) {
+        QMessageBox::warning(this, "Ошибка", "Введите команду!");
+        return;
+    }
+
+    QByteArray command = parseCommandString(cmdText);
+
+    if (command.isEmpty()) {
+        QMessageBox::warning(this, "Ошибка",
+                             "Неверный формат команды!\n"
+                             "Поддерживаемые форматы:\n"
+                             "- 0x98 0x00 0x01\n"
+                             "- 98 00 01\n"
+                             "- 980001");
+        return;
+    }
+
+    // Отправляем
+    m_i2cManager.writeRegister(command);
+
+    // Добавляем в лог
+    QString hex;
+    for (int i = 0; i < command.size(); ++i) {
+        hex += QString("0x%1 ").arg(static_cast<uint8_t>(command[i]), 2, 16, QChar('0'));
+    }
+    ui->textBrowser->append("> " + hex);
+}
 
 
 /* --- Slots --- */

@@ -29,7 +29,7 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
     void populatePorts(); // populating COM ports
-
+    QByteArray parseCommandString(const QString &cmd);
     // --- Getters ---
     qint64 getTimeCounter();
     int getBaudrate();
@@ -54,5 +54,7 @@ private slots:
     void onConnectClicked();
     void onBaudrateBoxChanged(int value);
     void onAddressBoxChanged(int value);
+    void onCmdSendClicked();
+    void onDataSent(const QByteArray &data);
 };
 #endif // MAINWINDOW_H

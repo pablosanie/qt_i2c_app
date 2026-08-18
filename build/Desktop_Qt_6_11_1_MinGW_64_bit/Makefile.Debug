@@ -19,8 +19,8 @@ CXXFLAGS      = -fno-keep-inline-dllexport -g -std=gnu++1z -Wall -Wextra -Wextra
 INCPATH       = -I../../../qt_i2c_app -I. -I../../../../Qt/6.11.1/mingw_64/include -I../../../../Qt/6.11.1/mingw_64/include/QtCharts -I../../../../Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -I../../../../Qt/6.11.1/mingw_64/include/QtWidgets -I../../../../Qt/6.11.1/mingw_64/include/QtOpenGL -I../../../../Qt/6.11.1/mingw_64/include/QtGui -I../../../../Qt/6.11.1/mingw_64/include/QtSerialPort -I../../../../Qt/6.11.1/mingw_64/include/QtCore -Idebug -I. -I/include -I../../../../Qt/6.11.1/mingw_64/mkspecs/win32-g++ 
 LINKER      =        g++
 LFLAGS        =        -Wl,-subsystem,windows -mthreads
-LIBS        =        E:\Qt\6.11.1\mingw_64\lib\libQt6Charts.a E:\Qt\6.11.1\mingw_64\lib\libQt6OpenGLWidgets.a E:\Qt\6.11.1\mingw_64\lib\libQt6Widgets.a E:\Qt\6.11.1\mingw_64\lib\libQt6OpenGL.a E:\Qt\6.11.1\mingw_64\lib\libQt6Gui.a E:\Qt\6.11.1\mingw_64\lib\libQt6SerialPort.a E:\Qt\6.11.1\mingw_64\lib\libQt6Core.a -lmingw32 E:\Qt\6.11.1\mingw_64\lib\libQt6EntryPoint.a -lshell32  
-QMAKE         = E:\Qt\6.11.1\mingw_64\bin\qmake.exe
+LIBS        =        C:\Qt\6.11.1\mingw_64\lib\libQt6Charts.a C:\Qt\6.11.1\mingw_64\lib\libQt6OpenGLWidgets.a C:\Qt\6.11.1\mingw_64\lib\libQt6Widgets.a C:\Qt\6.11.1\mingw_64\lib\libQt6OpenGL.a C:\Qt\6.11.1\mingw_64\lib\libQt6Gui.a C:\Qt\6.11.1\mingw_64\lib\libQt6SerialPort.a C:\Qt\6.11.1\mingw_64\lib\libQt6Core.a -lmingw32 C:\Qt\6.11.1\mingw_64\lib\libQt6EntryPoint.a -lshell32  
+QMAKE         = C:\Qt\6.11.1\mingw_64\bin\qmake.exe
 DEL_FILE      = del
 CHK_DIR_EXISTS= if not exist
 MKDIR         = mkdir
@@ -30,8 +30,8 @@ COPY_DIR      = xcopy /s /q /y /i
 INSTALL_FILE  = copy /y
 INSTALL_PROGRAM = copy /y
 INSTALL_DIR   = xcopy /s /q /y /i
-QINSTALL      = E:\Qt\6.11.1\mingw_64\bin\qmake.exe -install qinstall
-QINSTALL_PROGRAM = E:\Qt\6.11.1\mingw_64\bin\qmake.exe -install qinstall -exe
+QINSTALL      = C:\Qt\6.11.1\mingw_64\bin\qmake.exe -install qinstall
+QINSTALL_PROGRAM = C:\Qt\6.11.1\mingw_64\bin\qmake.exe -install qinstall -exe
 DEL_FILE      = del
 SYMLINK       = $(QMAKE) -install ln -f -s
 DEL_DIR       = rmdir
@@ -94,7 +94,7 @@ DESTDIR_TARGET = debug\qt_i2c_app.exe
 first: all
 all: Makefile.Debug  debug/qt_i2c_app.exe
 
-debug/qt_i2c_app.exe: E:/Qt/6.11.1/mingw_64/lib/libQt6Charts.a E:/Qt/6.11.1/mingw_64/lib/libQt6OpenGLWidgets.a E:/Qt/6.11.1/mingw_64/lib/libQt6Widgets.a E:/Qt/6.11.1/mingw_64/lib/libQt6OpenGL.a E:/Qt/6.11.1/mingw_64/lib/libQt6Gui.a E:/Qt/6.11.1/mingw_64/lib/libQt6SerialPort.a E:/Qt/6.11.1/mingw_64/lib/libQt6Core.a E:/Qt/6.11.1/mingw_64/lib/libQt6EntryPoint.a ui_mainwindow.h $(OBJECTS) 
+debug/qt_i2c_app.exe: C:/Qt/6.11.1/mingw_64/lib/libQt6Charts.a C:/Qt/6.11.1/mingw_64/lib/libQt6OpenGLWidgets.a C:/Qt/6.11.1/mingw_64/lib/libQt6Widgets.a C:/Qt/6.11.1/mingw_64/lib/libQt6OpenGL.a C:/Qt/6.11.1/mingw_64/lib/libQt6Gui.a C:/Qt/6.11.1/mingw_64/lib/libQt6SerialPort.a C:/Qt/6.11.1/mingw_64/lib/libQt6Core.a C:/Qt/6.11.1/mingw_64/lib/libQt6EntryPoint.a ui_mainwindow.h $(OBJECTS) 
 	$(LINKER) $(LFLAGS) -o $(DESTDIR_TARGET) @debug\object_script.qt_i2c_app.Debug $(LIBS)
 
 qmake: FORCE
@@ -813,7 +813,7 @@ debug/moc_chartsmanager.cpp: ../../chartsmanager.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtCharts/qxylegendmarker.h \
 		debug/moc_predefs.h \
 		../../../../Qt/6.11.1/mingw_64/bin/moc.exe
-	E:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include E:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IE:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IE:/Projects/qt_i2c_app -IE:/Qt/6.11.1/mingw_64/include -IE:/Qt/6.11.1/mingw_64/include/QtCharts -IE:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IE:/Qt/6.11.1/mingw_64/include/QtWidgets -IE:/Qt/6.11.1/mingw_64/include/QtOpenGL -IE:/Qt/6.11.1/mingw_64/include/QtGui -IE:/Qt/6.11.1/mingw_64/include/QtSerialPort -IE:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\chartsmanager.h -o debug\moc_chartsmanager.cpp
+	C:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include C:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IC:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IC:/Projects/qt_i2c_app -IC:/Qt/6.11.1/mingw_64/include -IC:/Qt/6.11.1/mingw_64/include/QtCharts -IC:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IC:/Qt/6.11.1/mingw_64/include/QtWidgets -IC:/Qt/6.11.1/mingw_64/include/QtOpenGL -IC:/Qt/6.11.1/mingw_64/include/QtGui -IC:/Qt/6.11.1/mingw_64/include/QtSerialPort -IC:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\chartsmanager.h -o debug\moc_chartsmanager.cpp
 
 debug/moc_inputdialog.cpp: ../../inputdialog.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtCore/QObject \
@@ -1039,7 +1039,7 @@ debug/moc_inputdialog.cpp: ../../inputdialog.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtCore/qregularexpression.h \
 		debug/moc_predefs.h \
 		../../../../Qt/6.11.1/mingw_64/bin/moc.exe
-	E:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include E:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IE:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IE:/Projects/qt_i2c_app -IE:/Qt/6.11.1/mingw_64/include -IE:/Qt/6.11.1/mingw_64/include/QtCharts -IE:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IE:/Qt/6.11.1/mingw_64/include/QtWidgets -IE:/Qt/6.11.1/mingw_64/include/QtOpenGL -IE:/Qt/6.11.1/mingw_64/include/QtGui -IE:/Qt/6.11.1/mingw_64/include/QtSerialPort -IE:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\inputdialog.h -o debug\moc_inputdialog.cpp
+	C:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include C:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IC:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IC:/Projects/qt_i2c_app -IC:/Qt/6.11.1/mingw_64/include -IC:/Qt/6.11.1/mingw_64/include/QtCharts -IC:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IC:/Qt/6.11.1/mingw_64/include/QtWidgets -IC:/Qt/6.11.1/mingw_64/include/QtOpenGL -IC:/Qt/6.11.1/mingw_64/include/QtGui -IC:/Qt/6.11.1/mingw_64/include/QtSerialPort -IC:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\inputdialog.h -o debug\moc_inputdialog.cpp
 
 debug/moc_mainwindow.cpp: ../../mainwindow.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QMainWindow \
@@ -1738,7 +1738,7 @@ debug/moc_mainwindow.cpp: ../../mainwindow.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QToolBar \
 		debug/moc_predefs.h \
 		../../../../Qt/6.11.1/mingw_64/bin/moc.exe
-	E:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include E:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IE:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IE:/Projects/qt_i2c_app -IE:/Qt/6.11.1/mingw_64/include -IE:/Qt/6.11.1/mingw_64/include/QtCharts -IE:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IE:/Qt/6.11.1/mingw_64/include/QtWidgets -IE:/Qt/6.11.1/mingw_64/include/QtOpenGL -IE:/Qt/6.11.1/mingw_64/include/QtGui -IE:/Qt/6.11.1/mingw_64/include/QtSerialPort -IE:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\mainwindow.h -o debug\moc_mainwindow.cpp
+	C:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include C:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IC:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IC:/Projects/qt_i2c_app -IC:/Qt/6.11.1/mingw_64/include -IC:/Qt/6.11.1/mingw_64/include/QtCharts -IC:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IC:/Qt/6.11.1/mingw_64/include/QtWidgets -IC:/Qt/6.11.1/mingw_64/include/QtOpenGL -IC:/Qt/6.11.1/mingw_64/include/QtGui -IC:/Qt/6.11.1/mingw_64/include/QtSerialPort -IC:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\mainwindow.h -o debug\moc_mainwindow.cpp
 
 debug/moc_toolbar.cpp: ../../toolbar.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtCore/QObject \
@@ -1960,7 +1960,7 @@ debug/moc_toolbar.cpp: ../../toolbar.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtCore/qabstractitemmodel.h \
 		debug/moc_predefs.h \
 		../../../../Qt/6.11.1/mingw_64/bin/moc.exe
-	E:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include E:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IE:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IE:/Projects/qt_i2c_app -IE:/Qt/6.11.1/mingw_64/include -IE:/Qt/6.11.1/mingw_64/include/QtCharts -IE:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IE:/Qt/6.11.1/mingw_64/include/QtWidgets -IE:/Qt/6.11.1/mingw_64/include/QtOpenGL -IE:/Qt/6.11.1/mingw_64/include/QtGui -IE:/Qt/6.11.1/mingw_64/include/QtSerialPort -IE:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\toolbar.h -o debug\moc_toolbar.cpp
+	C:\Qt\6.11.1\mingw_64\bin\moc.exe $(DEFINES) --include C:/Projects/qt_i2c_app/build/Desktop_Qt_6_11_1_MinGW_64_bit/debug/moc_predefs.h -IC:/Qt/6.11.1/mingw_64/mkspecs/win32-g++ -IC:/Projects/qt_i2c_app -IC:/Qt/6.11.1/mingw_64/include -IC:/Qt/6.11.1/mingw_64/include/QtCharts -IC:/Qt/6.11.1/mingw_64/include/QtOpenGLWidgets -IC:/Qt/6.11.1/mingw_64/include/QtWidgets -IC:/Qt/6.11.1/mingw_64/include/QtOpenGL -IC:/Qt/6.11.1/mingw_64/include/QtGui -IC:/Qt/6.11.1/mingw_64/include/QtSerialPort -IC:/Qt/6.11.1/mingw_64/include/QtCore -I. -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IC:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IC:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\toolbar.h -o debug\moc_toolbar.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -2202,7 +2202,7 @@ ui_mainwindow.h: ../../mainwindow.ui \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtGui/qcursor.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtGui/qbitmap.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/qgraphicsscene.h
-	E:\Qt\6.11.1\mingw_64\bin\uic.exe ..\..\mainwindow.ui -o ui_mainwindow.h
+	C:\Qt\6.11.1\mingw_64\bin\uic.exe ..\..\mainwindow.ui -o ui_mainwindow.h
 
 compiler_yacc_decl_make_all:
 compiler_yacc_decl_clean:
@@ -5205,13 +5205,18 @@ debug/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		../../toolbar.h \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QToolBar \
 		ui_mainwindow.h \
-		../../inputdialog.h \
-		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QDialog \
-		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QPushButton \
-		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QLabel \
-		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QApplication \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QGridLayout \
 		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QHBoxLayout \
-		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QSpinBox
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QLabel \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QLineEdit \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QMenuBar \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QPushButton \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QSpacerItem \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QSpinBox \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QStatusBar \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QTextBrowser \
+		../../../../../../Qt/6.11.1/mingw_64/include/QtWidgets/QVBoxLayout
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\mainwindow.o ..\..\mainwindow.cpp
 
 debug/serialinterface.o: ../../serialinterface.cpp ../../serialinterface.h \
