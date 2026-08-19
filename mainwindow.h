@@ -33,14 +33,21 @@ public:
     // --- Getters ---
     qint64 getTimeCounter();
     int getBaudrate();
+    bool getStatFlag();
+
+
     QToolBar* createToolBar();
 
     // --- Setters ---
     void setBaudrate(int value);
+signals:
+    void statIsTurnedOn();
+    void statIsTurnedOff();
 private:
     // --- UI ---
     Ui::MainWindow *ui;
     ToolBar *m_toolBar;
+    bool m_statFlag;
 
     QTimer *m_timer;
     qint64 m_timeCounter;
@@ -56,5 +63,6 @@ private slots:
     void onAddressBoxChanged(int value);
     void onCmdSendClicked();
     void onDataSent(const QByteArray &data);
+    void onStatBoxChanged();
 };
 #endif // MAINWINDOW_H

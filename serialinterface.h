@@ -8,7 +8,7 @@
 class SerialInterface {
 public:
     virtual ~SerialInterface() {}
-    virtual bool connect(const QString &port, int baudRate) = 0;
+    virtual bool openPort(const QString &port, int baudRate) = 0;
     virtual void disconnect() = 0;
     virtual bool isConnected() const = 0;
     virtual void sendData(const QByteArray &data) = 0;
@@ -20,7 +20,7 @@ public:
     // virtual long getSpeed() const = 0;
     virtual QSerialPort* getSerial() const;
 protected:
-    QSerialPort *m_serial;
+    QSerialPort *m_serial = nullptr;
 };
 
 #endif // SERIALINTERFACE_H

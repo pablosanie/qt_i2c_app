@@ -6,6 +6,7 @@ debug/mainwindow.o
 debug/serialinterface.o
 debug/toolbar.o
 debug/moc_chartsmanager.o
+debug/moc_i2cm.o
 debug/moc_inputdialog.o
 debug/moc_mainwindow.o
 debug/moc_toolbar.o

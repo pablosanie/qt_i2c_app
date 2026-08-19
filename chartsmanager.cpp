@@ -4,7 +4,8 @@
 #include <QTextStream>
 #include <QMessageBox>
 #include <QDebug>
-ChartsManager::ChartsManager(QWidget *parent) : QObject(parent){
+
+ChartsManager::ChartsManager(MainWindow *parent) : m_mainWindow(parent){
 
 }
 
@@ -29,7 +30,7 @@ void ChartsManager::setupChart(QChartView *chartView){
 
     QValueAxis *axisY = new QValueAxis();
     axisY->setTitleText("Acceleration (m/s2");
-    axisY->setRange(-60,60);
+    axisY->setRange(-15,15);
 
     // Axises's positions
     m_chart->addAxis(axisX, Qt::AlignBottom);
@@ -70,4 +71,17 @@ void ChartsManager::setY(double y){
 
 void ChartsManager::setZ(double z){
     m_z = z;
+}
+
+
+double ChartsManager::getX(){
+    return m_x;
+}
+
+double ChartsManager::getY(){
+    return m_y;
+}
+
+double ChartsManager::getZ(){
+    return m_z;
 }

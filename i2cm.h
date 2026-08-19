@@ -5,13 +5,19 @@
 #include "chartsmanager.h"
 #include <QSerialPort>
 #include <QSemaphore>
+#include <QObject>
+#include <QSerialPort>
+#include <QByteArray>
+#include <QVector>
+#include <QDebug>
 
-class I2CM : public SerialInterface
+class I2CM : public QObject, public SerialInterface
 {
+     Q_OBJECT
 public:
-    I2CM(ChartsManager *chartManager);
+    I2CM(ChartsManager *chartManager, QObject *parent);
     ~I2CM();
-    bool connect(const QString &port, int baudRate) override;
+    bool openPort(const QString &port, int baudRate) override;
     void disconnect() override;
     bool isConnected() const override; // check connection
     void sendData(const QByteArray &data) override;
@@ -20,6 +26,7 @@ public:
     // long getOverflowCount() const override;
     // long getBufferedCount() const override;
     // long getSpeed() const override;
+    // QSerialPort* getSerial() const { return m_serial; }
     // --- Parsing ---
     void parseData(const QVector<quint8> &line);
     void writeRegister(const QByteArray &data);

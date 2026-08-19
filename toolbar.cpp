@@ -43,9 +43,17 @@ QToolBar* ToolBar::createToolBar(){
             }
         }
     });
+    connect(m_mainWindow, &MainWindow::statIsTurnedOn, this, &ToolBar::onStatTurnedOn);
+    connect(m_mainWindow, &MainWindow::statIsTurnedOff, this, &ToolBar::onStatTurnedOff);
 
 
     return ptb;
+}
+void ToolBar::onStatTurnedOn(){
+    m_scaleBox->setEnabled(false);
+}
+void ToolBar::onStatTurnedOff(){
+    m_scaleBox->setEnabled(true);
 }
 
 void ToolBar::updateBaudrateCombo(int value)

@@ -5,18 +5,22 @@
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
+
     , ui(new Ui::MainWindow)
     , m_toolBar(new ToolBar(this))
+    , m_statFlag(false)
     , m_timer(new QTimer(this))
     , m_timeCounter(0)
     , m_baudRate(100000)
     , m_address(153)
+
     , m_chartsManager(new ChartsManager(this))
 
 
 
 
-    , m_i2cManager(m_chartsManager)
+
+    , m_i2cManager(m_chartsManager, this)
 
 {
     ui->setupUi(this);
@@ -30,8 +34,12 @@ MainWindow::MainWindow(QWidget *parent)
     ui->addressBox->setValue(153);
     ui->addressBox->setMaximum(255);
 
+
+
+
     // Chart
     m_chartsManager->setupChart(ui->chart);
+    ui->statBox->setChecked(false);
 
     // Ports
     populatePorts();
@@ -49,7 +57,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(&m_i2cManager, &I2CM::dataSent,
             this, &MainWindow::onDataSent);
+    connect(ui->statBox, &QCheckBox::checkStateChanged, this, &MainWindow::onStatBoxChanged);
 }
+
 
 MainWindow::~MainWindow()
 {
@@ -67,7 +77,21 @@ void MainWindow::populatePorts(){ // populating COM ports
 
 void MainWindow::onTimer(){ // timer's updating
     m_timeCounter++;
-    m_chartsManager->updateData(getTimeCounter());
+
+    if(ui->statBox->isChecked()){
+        QByteArray data;
+        data.append(static_cast<char>(0x01));
+        data.append(static_cast<char>(m_address));
+        data.append(static_cast<char>(0x00));
+        data.append(static_cast<char>(0x00));
+        data.append(static_cast<char>(0x00));
+        data.append(static_cast<char>(0x00));
+        m_i2cManager.sendData(data);
+        m_chartsManager->updateData(getTimeCounter());
+        ui->xlcdNumber->display(m_chartsManager->getX());
+        ui->ylcdNumber->display(m_chartsManager->getY());
+        ui->zlcdNumber->display(m_chartsManager->getZ());
+    }
 }
 
 void MainWindow::onDataSent(const QByteArray &data)
@@ -185,7 +209,7 @@ void MainWindow::onConnectClicked(){
         return;
     }
     QString port = ui->portComboBox->currentText();
-    if (m_i2cManager.connect(port, m_baudRate))
+    if (m_i2cManager.openPort(port, m_baudRate))
     {
         ui->connectButton->setText("Отключить");
         m_toolBar->setConnectActionText("Отключить");
@@ -199,6 +223,22 @@ void MainWindow::onConnectClicked(){
         QMessageBox::warning(0, "Предупреждение", "Ошибка подключения\n" + m_i2cManager.getSerial()->errorString());
     }
 }
+void MainWindow::onStatBoxChanged(){
+    if(ui->statBox->isChecked()){
+        ui->cmdSendButton->setEnabled(false);
+        ui->baudrateBox->setEnabled(false);
+        ui->addressBox->setEnabled(false);
+        m_statFlag = true;
+        emit statIsTurnedOn();
+    }
+    else{
+        ui->cmdSendButton->setEnabled(true);
+        ui->baudrateBox->setEnabled(true);
+        ui->addressBox->setEnabled(true);
+        m_statFlag = false;
+        emit statIsTurnedOff();
+    }
+}
 
 /* --- Getters --- */
 int MainWindow::getBaudrate(){
@@ -207,6 +247,10 @@ int MainWindow::getBaudrate(){
 
 qint64 MainWindow::getTimeCounter(){
     return m_timeCounter;
+}
+
+bool MainWindow::getStatFlag(){
+    return m_statFlag;
 }
 
 // --- Setters --

@@ -12,9 +12,11 @@
 #include <QtCharts/QChartView>
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLCDNumber>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QMainWindow>
@@ -45,6 +47,11 @@ public:
     QComboBox *portComboBox;
     QPushButton *connectButton;
     QTextBrowser *textBrowser;
+    QCheckBox *statBox;
+    QHBoxLayout *horizontalLayout_5;
+    QLCDNumber *xlcdNumber;
+    QLCDNumber *ylcdNumber;
+    QLCDNumber *zlcdNumber;
     QSpacerItem *verticalSpacer;
     QHBoxLayout *horizontalLayout_4;
     QLabel *label_3;
@@ -126,6 +133,32 @@ public:
 
         verticalLayout_2->addWidget(textBrowser);
 
+        statBox = new QCheckBox(centralwidget);
+        statBox->setObjectName("statBox");
+        statBox->setChecked(true);
+
+        verticalLayout_2->addWidget(statBox);
+
+        horizontalLayout_5 = new QHBoxLayout();
+        horizontalLayout_5->setObjectName("horizontalLayout_5");
+        xlcdNumber = new QLCDNumber(centralwidget);
+        xlcdNumber->setObjectName("xlcdNumber");
+
+        horizontalLayout_5->addWidget(xlcdNumber);
+
+        ylcdNumber = new QLCDNumber(centralwidget);
+        ylcdNumber->setObjectName("ylcdNumber");
+
+        horizontalLayout_5->addWidget(ylcdNumber);
+
+        zlcdNumber = new QLCDNumber(centralwidget);
+        zlcdNumber->setObjectName("zlcdNumber");
+
+        horizontalLayout_5->addWidget(zlcdNumber);
+
+
+        verticalLayout_2->addLayout(horizontalLayout_5);
+
         verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
 
         verticalLayout_2->addItem(verticalSpacer);
@@ -184,6 +217,7 @@ public:
         label_2->setText(QCoreApplication::translate("MainWindow", "Baudrate", nullptr));
         label->setText(QCoreApplication::translate("MainWindow", "Address", nullptr));
         connectButton->setText(QCoreApplication::translate("MainWindow", "Connect", nullptr));
+        statBox->setText(QCoreApplication::translate("MainWindow", "Get stats", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "CMD", nullptr));
         cmdSendButton->setText(QCoreApplication::translate("MainWindow", "Send", nullptr));
     } // retranslateUi

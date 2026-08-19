@@ -1,10 +1,14 @@
 #include "i2cm.h"
 #include "chartsmanager.h"
 
-I2CM::I2CM(ChartsManager *chartManager)
-    : m_chartManager(chartManager)
+I2CM::I2CM(ChartsManager *chartManager, QObject *parent)
+    : QObject(parent),
+    m_chartManager(chartManager)
 {
-    m_serial = new QSerialPort();
+    m_serial = new QSerialPort(this);
+
+    connect(m_serial, &QSerialPort::readyRead,
+            this, &I2CM::onReadyRead);
 }
 
 I2CM::~I2CM()
@@ -71,25 +75,25 @@ I2CM::~I2CM()
 //     }
 // }
 
-// bool I2CM::connect(const QString &port, int baudRate)
-// {
-//     m_serial->setPortName(port);
-//     m_serial->setBaudRate(baudRate);
-//     m_serial->setDataBits(QSerialPort::Data8);
-//     m_serial->setParity(QSerialPort::NoParity);
-//     m_serial->setStopBits(QSerialPort::OneStop);
-//     m_serial->setFlowControl(QSerialPort::NoFlowControl);
-//     return m_serial->open(QIODevice::ReadWrite);
-// }
+bool I2CM::openPort(const QString &port, int baudRate)
+{
+    m_serial->setPortName(port);
+    m_serial->setBaudRate(baudRate);
+    m_serial->setDataBits(QSerialPort::Data8);
+    m_serial->setParity(QSerialPort::NoParity);
+    m_serial->setStopBits(QSerialPort::OneStop);
+    m_serial->setFlowControl(QSerialPort::NoFlowControl);
+    return m_serial->open(QIODevice::ReadWrite);
+}
 
 void I2CM::parseData(const QVector<quint8> &line)
 {
-    if (line.size() < 4) return;
-    if (line[0] != I2C_ADDR_READ) return;
+    if (line.size() < 3) return;
+    //if (line[0] != I2C_ADDR_READ) return;
 
-    quint8 x = line[1];
-    quint8 y = line[2];
-    quint8 z = line[3];
+    quint8 x = line[0];
+    quint8 y = line[1];
+    quint8 z = line[2];
 
     qint8 x_signed = 0, y_signed = 0, z_signed = 0;
     bool changed = false;
@@ -163,38 +167,6 @@ void I2CM::sendData(const QByteArray &data)
     }
 }
 
-// void I2CM::writeRegister(uint8_t addr, uint8_t reg, uint8_t data){
-//     QByteArray command;
-//     command.append(static_cast<char>(addr));  // 0x98
-//     command.append(static_cast<char>(reg));   // 0x00
-//     command.append(static_cast<char>(data));  // данные
-
-//     m_serial->write(command);
-//     m_serial->flush();
-
-//     qDebug() << "Write:" << command.toHex();
-// }
-
-// void I2CM::sendBytes(const QByteArray &data)
-// {
-//     if (!isConnected()) {
-//         emit errorOccurred("Not connected");
-//         return;
-//     }
-
-//     m_serial->write(data);
-//     m_serial->flush();
-
-//     emit dataSent(data);
-
-//     // Логируем в hex
-//     QString hex;
-//     for (int i = 0; i < data.size(); ++i) {
-//         hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
-//     }
-//     qDebug() << "Send:" << hex;
-// }
-
 void I2CM::writeRegister(const QByteArray &data)
 {
     if (data.size() < 2) {
@@ -238,28 +210,11 @@ void I2CM::onReadyRead()
         hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
     }
     qDebug() << "Recv:" << hex;
-
-    while (m_buffer.size() >= 4) {
-        int markerPos = m_buffer.indexOf(static_cast<char>(I2C_ADDR_READ));
-        if (markerPos == -1) {
-            if (m_buffer.size() > 2) {
-                m_buffer.remove(0, m_buffer.size() - 2);
-            }
-            break;
-        }
-
-        if (m_buffer.size() < markerPos + 4) {
-            break;
-        }
-
-        QByteArray packet = m_buffer.mid(markerPos, 4);
-
-        QVector<quint8> line;
-        for (int i = 0; i < packet.size(); ++i) {
-            line.append(static_cast<quint8>(packet[i]));
-        }
-        parseData(line);
-
-        m_buffer.remove(0, markerPos + 4);
+    QByteArray packet = m_buffer;
+    QVector<quint8> line;
+    for (int i = 0; i < packet.size(); ++i) {
+        line.append(static_cast<quint8>(packet[i]));
     }
+    parseData(line);
+    m_buffer.remove(0, packet.size());
 }
