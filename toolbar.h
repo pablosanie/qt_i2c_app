@@ -20,8 +20,8 @@ signals:
     void connectRequest(); // signal for a request to get the connection
 private slots:
     void onConnectActionTriggered();
-    void onStatTurnedOn();
-    void onStatTurnedOff();
+    void onConnected();
+    void onDisconnected();
 private:
     MainWindow *m_mainWindow;
     QToolBar *m_toolBar;

@@ -34,6 +34,7 @@ signals:
     void dataUpdated(qint8 x, qint8 y, qint8 z);
     void errorOccurred(const QString &error);
     void dataSent(const QByteArray &data);
+    void dataRead(const QByteArray &data);
 private:
     ChartsManager *m_chartManager = nullptr;
     QByteArray m_buffer;

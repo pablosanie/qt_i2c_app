@@ -42,8 +42,8 @@ template <> constexpr inline auto ToolBar::qt_create_metaobjectdata<qt_meta_tag_
         "connectRequest",
         "",
         "onConnectActionTriggered",
-        "onStatTurnedOn",
-        "onStatTurnedOff"
+        "onConnected",
+        "onDisconnected"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -51,9 +51,9 @@ template <> constexpr inline auto ToolBar::qt_create_metaobjectdata<qt_meta_tag_
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'onConnectActionTriggered'
         QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onStatTurnedOn'
+        // Slot 'onConnected'
         QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onStatTurnedOff'
+        // Slot 'onDisconnected'
         QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
@@ -80,8 +80,8 @@ void ToolBar::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         switch (_id) {
         case 0: _t->connectRequest(); break;
         case 1: _t->onConnectActionTriggered(); break;
-        case 2: _t->onStatTurnedOn(); break;
-        case 3: _t->onStatTurnedOff(); break;
+        case 2: _t->onConnected(); break;
+        case 3: _t->onDisconnected(); break;
         default: ;
         }
     }

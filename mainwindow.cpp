@@ -57,7 +57,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(&m_i2cManager, &I2CM::dataSent,
             this, &MainWindow::onDataSent);
+    connect(&m_i2cManager, &I2CM::dataRead,
+            this, &MainWindow::onDataRead);
     connect(ui->statBox, &QCheckBox::checkStateChanged, this, &MainWindow::onStatBoxChanged);
+    connect(this, &MainWindow::connectClick, this, &MainWindow::onConnected);
+    connect(this, &MainWindow::disconnectClick, this, &MainWindow::onDisconnected);
 }
 
 
@@ -73,7 +77,14 @@ void MainWindow::populatePorts(){ // populating COM ports
     }
 }
 
-
+void MainWindow::onConnected(){
+    ui->addressBox->setEnabled(false);
+    ui->baudrateBox->setEnabled(false);
+}
+void MainWindow::onDisconnected(){
+    ui->addressBox->setEnabled(true);
+    ui->baudrateBox->setEnabled(true);
+}
 
 void MainWindow::onTimer(){ // timer's updating
     m_timeCounter++;
@@ -100,7 +111,15 @@ void MainWindow::onDataSent(const QByteArray &data)
     for (int i = 0; i < data.size(); ++i) {
         hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
     }
-    ui->textBrowser->append("> " + hex);
+    ui->sentText->append("> " + hex);
+}
+void MainWindow::onDataRead(const QByteArray &data)
+{
+    QString hex;
+    for (int i = 0; i < data.size(); ++i) {
+        hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
+    }
+    ui->receivedText->append("> " + hex);
 }
 
 QByteArray MainWindow::parseCommandString(const QString &cmd)
@@ -178,7 +197,7 @@ void MainWindow::onCmdSendClicked()
     for (int i = 0; i < command.size(); ++i) {
         hex += QString("0x%1 ").arg(static_cast<uint8_t>(command[i]), 2, 16, QChar('0'));
     }
-    ui->textBrowser->append("> " + hex);
+    ui->sentText->append("> " + hex);
 }
 
 
@@ -202,39 +221,38 @@ void MainWindow::onConnectClicked(){
         m_i2cManager.disconnect();
         m_timer->stop();
         //m_statTimer->stop();
-        ui->connectButton->setText("Подключить");
+        ui->connectButton->setText("Connect");
         if (m_toolBar) {
-            m_toolBar->setConnectActionText("Подключить");
+            m_toolBar->setConnectActionText("Connect");
         }
+        emit disconnectClick();
         return;
+
     }
     QString port = ui->portComboBox->currentText();
     if (m_i2cManager.openPort(port, m_baudRate))
     {
-        ui->connectButton->setText("Отключить");
-        m_toolBar->setConnectActionText("Отключить");
+        ui->connectButton->setText("Disconnect");
+        m_toolBar->setConnectActionText("Disconnect");
         m_timer->start(1000);
         //if(m_statFlag) m_statTimer->start(1000);
-        qDebug() << "Порт открыт:" << port;
+        qDebug() << "Port is open:" << port;
+        emit connectClick();
     }
     else
     {
-        qDebug() << "Ошибка подключения:" << m_i2cManager.getSerial()->errorString();
-        QMessageBox::warning(0, "Предупреждение", "Ошибка подключения\n" + m_i2cManager.getSerial()->errorString());
+        qDebug() << "Connection error:" << m_i2cManager.getSerial()->errorString();
+        QMessageBox::warning(0, "Warning", "Connection error\n" + m_i2cManager.getSerial()->errorString());
     }
 }
 void MainWindow::onStatBoxChanged(){
     if(ui->statBox->isChecked()){
         ui->cmdSendButton->setEnabled(false);
-        ui->baudrateBox->setEnabled(false);
-        ui->addressBox->setEnabled(false);
         m_statFlag = true;
         emit statIsTurnedOn();
     }
     else{
         ui->cmdSendButton->setEnabled(true);
-        ui->baudrateBox->setEnabled(true);
-        ui->addressBox->setEnabled(true);
         m_statFlag = false;
         emit statIsTurnedOff();
     }

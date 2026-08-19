@@ -215,6 +215,7 @@ void I2CM::onReadyRead()
     for (int i = 0; i < packet.size(); ++i) {
         line.append(static_cast<quint8>(packet[i]));
     }
+    emit dataRead(packet);
     parseData(line);
     m_buffer.remove(0, packet.size());
 }

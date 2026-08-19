@@ -67,6 +67,10 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "statIsTurnedOn",
         "",
         "statIsTurnedOff",
+        "disconnectClick",
+        "connectClick",
+        "onConnected",
+        "onDisconnected",
         "onTimer",
         "onConnectClicked",
         "onBaudrateBoxChanged",
@@ -75,6 +79,7 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "onCmdSendClicked",
         "onDataSent",
         "data",
+        "onDataRead",
         "onStatBoxChanged"
     };
 
@@ -83,26 +88,38 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'statIsTurnedOff'
         QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'disconnectClick'
+        QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'connectClick'
+        QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'onConnected'
+        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onDisconnected'
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onTimer'
-        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onConnectClicked'
-        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onBaudrateBoxChanged'
-        QtMocHelpers::SlotData<void(int)>(6, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 7 },
+        QtMocHelpers::SlotData<void(int)>(10, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 11 },
         }}),
         // Slot 'onAddressBoxChanged'
-        QtMocHelpers::SlotData<void(int)>(8, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 7 },
+        QtMocHelpers::SlotData<void(int)>(12, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 11 },
         }}),
         // Slot 'onCmdSendClicked'
-        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onDataSent'
-        QtMocHelpers::SlotData<void(const QByteArray &)>(10, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::QByteArray, 11 },
+        QtMocHelpers::SlotData<void(const QByteArray &)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QByteArray, 15 },
+        }}),
+        // Slot 'onDataRead'
+        QtMocHelpers::SlotData<void(const QByteArray &)>(16, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QByteArray, 15 },
         }}),
         // Slot 'onStatBoxChanged'
-        QtMocHelpers::SlotData<void()>(12, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -128,13 +145,18 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         switch (_id) {
         case 0: _t->statIsTurnedOn(); break;
         case 1: _t->statIsTurnedOff(); break;
-        case 2: _t->onTimer(); break;
-        case 3: _t->onConnectClicked(); break;
-        case 4: _t->onBaudrateBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 5: _t->onAddressBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 6: _t->onCmdSendClicked(); break;
-        case 7: _t->onDataSent((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
-        case 8: _t->onStatBoxChanged(); break;
+        case 2: _t->disconnectClick(); break;
+        case 3: _t->connectClick(); break;
+        case 4: _t->onConnected(); break;
+        case 5: _t->onDisconnected(); break;
+        case 6: _t->onTimer(); break;
+        case 7: _t->onConnectClicked(); break;
+        case 8: _t->onBaudrateBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 9: _t->onAddressBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 10: _t->onCmdSendClicked(); break;
+        case 11: _t->onDataSent((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
+        case 12: _t->onDataRead((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
+        case 13: _t->onStatBoxChanged(); break;
         default: ;
         }
     }
@@ -142,6 +164,10 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::statIsTurnedOn, 0))
             return;
         if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::statIsTurnedOff, 1))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::disconnectClick, 2))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (MainWindow::*)()>(_a, &MainWindow::connectClick, 3))
             return;
     }
 }
@@ -165,14 +191,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 9)
+        if (_id < 14)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 9;
+        _id -= 14;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 9)
+        if (_id < 14)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 9;
+        _id -= 14;
     }
     return _id;
 }
@@ -187,5 +213,17 @@ void MainWindow::statIsTurnedOn()
 void MainWindow::statIsTurnedOff()
 {
     QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+
+// SIGNAL 2
+void MainWindow::disconnectClick()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
+}
+
+// SIGNAL 3
+void MainWindow::connectClick()
+{
+    QMetaObject::activate(this, &staticMetaObject, 3, nullptr);
 }
 QT_WARNING_POP

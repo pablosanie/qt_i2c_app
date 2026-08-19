@@ -73,6 +73,7 @@ template <> constexpr inline auto I2CM::qt_create_metaobjectdata<qt_meta_tag_ZN4
         "error",
         "dataSent",
         "data",
+        "dataRead",
         "onReadyRead"
     };
 
@@ -89,8 +90,12 @@ template <> constexpr inline auto I2CM::qt_create_metaobjectdata<qt_meta_tag_ZN4
         QtMocHelpers::SignalData<void(const QByteArray &)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QByteArray, 9 },
         }}),
+        // Signal 'dataRead'
+        QtMocHelpers::SignalData<void(const QByteArray &)>(10, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QByteArray, 9 },
+        }}),
         // Slot 'onReadyRead'
-        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(11, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -117,7 +122,8 @@ void I2CM::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void *
         case 0: _t->dataUpdated((*reinterpret_cast<std::add_pointer_t<qint8>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<qint8>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<qint8>>(_a[3]))); break;
         case 1: _t->errorOccurred((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         case 2: _t->dataSent((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
-        case 3: _t->onReadyRead(); break;
+        case 3: _t->dataRead((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
+        case 4: _t->onReadyRead(); break;
         default: ;
         }
     }
@@ -127,6 +133,8 @@ void I2CM::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void *
         if (QtMocHelpers::indexOfMethod<void (I2CM::*)(const QString & )>(_a, &I2CM::errorOccurred, 1))
             return;
         if (QtMocHelpers::indexOfMethod<void (I2CM::*)(const QByteArray & )>(_a, &I2CM::dataSent, 2))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (I2CM::*)(const QByteArray & )>(_a, &I2CM::dataRead, 3))
             return;
     }
 }
@@ -152,14 +160,14 @@ int I2CM::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 5)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 5;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 5)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 4;
+        _id -= 5;
     }
     return _id;
 }
@@ -180,5 +188,11 @@ void I2CM::errorOccurred(const QString & _t1)
 void I2CM::dataSent(const QByteArray & _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1);
+}
+
+// SIGNAL 3
+void I2CM::dataRead(const QByteArray & _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
 }
 QT_WARNING_POP

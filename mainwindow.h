@@ -43,6 +43,8 @@ public:
 signals:
     void statIsTurnedOn();
     void statIsTurnedOff();
+    void disconnectClick();
+    void connectClick();
 private:
     // --- UI ---
     Ui::MainWindow *ui;
@@ -57,12 +59,15 @@ private:
     I2CM m_i2cManager;
 
 private slots:
+    void onConnected();
+    void onDisconnected();
     void onTimer();
     void onConnectClicked();
     void onBaudrateBoxChanged(int value);
     void onAddressBoxChanged(int value);
     void onCmdSendClicked();
     void onDataSent(const QByteArray &data);
+    void onDataRead(const QByteArray &data);
     void onStatBoxChanged();
 };
 #endif // MAINWINDOW_H

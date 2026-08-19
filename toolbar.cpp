@@ -43,16 +43,16 @@ QToolBar* ToolBar::createToolBar(){
             }
         }
     });
-    connect(m_mainWindow, &MainWindow::statIsTurnedOn, this, &ToolBar::onStatTurnedOn);
-    connect(m_mainWindow, &MainWindow::statIsTurnedOff, this, &ToolBar::onStatTurnedOff);
+    connect(m_mainWindow, &MainWindow::connectClick, this, &ToolBar::onConnected);
+    connect(m_mainWindow, &MainWindow::disconnectClick, this, &ToolBar::onDisconnected);
 
 
     return ptb;
 }
-void ToolBar::onStatTurnedOn(){
+void ToolBar::onConnected(){
     m_scaleBox->setEnabled(false);
 }
-void ToolBar::onStatTurnedOff(){
+void ToolBar::onDisconnected(){
     m_scaleBox->setEnabled(true);
 }
 

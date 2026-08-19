@@ -46,13 +46,14 @@ public:
     QHBoxLayout *horizontalLayout;
     QComboBox *portComboBox;
     QPushButton *connectButton;
-    QTextBrowser *textBrowser;
+    QTextBrowser *receivedText;
     QCheckBox *statBox;
     QHBoxLayout *horizontalLayout_5;
     QLCDNumber *xlcdNumber;
     QLCDNumber *ylcdNumber;
     QLCDNumber *zlcdNumber;
     QSpacerItem *verticalSpacer;
+    QTextBrowser *sentText;
     QHBoxLayout *horizontalLayout_4;
     QLabel *label_3;
     QLineEdit *commandObject;
@@ -65,7 +66,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(800, 600);
+        MainWindow->resize(800, 630);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         gridLayout = new QGridLayout(centralwidget);
@@ -123,15 +124,15 @@ public:
 
         verticalLayout_2->addLayout(horizontalLayout);
 
-        textBrowser = new QTextBrowser(centralwidget);
-        textBrowser->setObjectName("textBrowser");
+        receivedText = new QTextBrowser(centralwidget);
+        receivedText->setObjectName("receivedText");
         QSizePolicy sizePolicy(QSizePolicy::Policy::MinimumExpanding, QSizePolicy::Policy::MinimumExpanding);
         sizePolicy.setHorizontalStretch(0);
         sizePolicy.setVerticalStretch(0);
-        sizePolicy.setHeightForWidth(textBrowser->sizePolicy().hasHeightForWidth());
-        textBrowser->setSizePolicy(sizePolicy);
+        sizePolicy.setHeightForWidth(receivedText->sizePolicy().hasHeightForWidth());
+        receivedText->setSizePolicy(sizePolicy);
 
-        verticalLayout_2->addWidget(textBrowser);
+        verticalLayout_2->addWidget(receivedText);
 
         statBox = new QCheckBox(centralwidget);
         statBox->setObjectName("statBox");
@@ -162,6 +163,13 @@ public:
         verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
 
         verticalLayout_2->addItem(verticalSpacer);
+
+        sentText = new QTextBrowser(centralwidget);
+        sentText->setObjectName("sentText");
+        sizePolicy.setHeightForWidth(sentText->sizePolicy().hasHeightForWidth());
+        sentText->setSizePolicy(sizePolicy);
+
+        verticalLayout_2->addWidget(sentText);
 
         horizontalLayout_4 = new QHBoxLayout();
         horizontalLayout_4->setObjectName("horizontalLayout_4");
