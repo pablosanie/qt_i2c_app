@@ -89,7 +89,6 @@ bool I2CM::openPort(const QString &port, int baudRate)
 void I2CM::parseData(const QVector<quint8> &line)
 {
     if (line.size() < 3) return;
-    //if (line[0] != I2C_ADDR_READ) return;
 
     quint8 x = line[0];
     quint8 y = line[1];
@@ -98,7 +97,7 @@ void I2CM::parseData(const QVector<quint8> &line)
     qint8 x_signed = 0, y_signed = 0, z_signed = 0;
     bool changed = false;
 
-    // Парсим X
+    // Parsing X
     if ((x & 0x40) == 0) {
         if ((x & 0x20) == 0x20) {
             quint8 inverted = (~x) & 0x3F;
@@ -110,7 +109,7 @@ void I2CM::parseData(const QVector<quint8> &line)
         changed = true;
     }
 
-    // Парсим Y
+    // Parsing Y
     if ((y & 0x40) == 0) {
         if ((y & 0x20) == 0x20) {
             quint8 inverted = (~y) & 0x3F;
@@ -122,7 +121,7 @@ void I2CM::parseData(const QVector<quint8> &line)
         changed = true;
     }
 
-    // Парсим Z
+    // Parsing Z
     if ((z & 0x40) == 0) {
         if ((z & 0x20) == 0x20) {
             quint8 inverted = (~z) & 0x3F;

@@ -56,9 +56,9 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::onCmdSendClicked);
 
     connect(&m_i2cManager, &I2CM::dataSent,
-            this, &MainWindow::onDataSent);
+            this, &MainWindow::onDataSent); // when data is sent, it writes to text browser
     connect(&m_i2cManager, &I2CM::dataRead,
-            this, &MainWindow::onDataRead);
+            this, &MainWindow::onDataRead); // when data is gotten, it writes to text browser
     connect(ui->statBox, &QCheckBox::checkStateChanged, this, &MainWindow::onStatBoxChanged);
     connect(this, &MainWindow::connectClick, this, &MainWindow::onConnected);
     connect(this, &MainWindow::disconnectClick, this, &MainWindow::onDisconnected);
@@ -89,14 +89,14 @@ void MainWindow::onDisconnected(){
 void MainWindow::onTimer(){ // timer's updating
     m_timeCounter++;
 
-    if(ui->statBox->isChecked()){
+    if(ui->statBox->isChecked()){ // if flag is checked, send cmd to i2c with inputed addr
         QByteArray data;
         data.append(static_cast<char>(0x01));
         data.append(static_cast<char>(m_address));
-        data.append(static_cast<char>(0x00));
-        data.append(static_cast<char>(0x00));
-        data.append(static_cast<char>(0x00));
-        data.append(static_cast<char>(0x00));
+        data.append(static_cast<char>(0x00)); // address of X
+        data.append(static_cast<char>(0x00)); // for X
+        data.append(static_cast<char>(0x00)); // for Y
+        data.append(static_cast<char>(0x00)); // for Z
         m_i2cManager.sendData(data);
         m_chartsManager->updateData(getTimeCounter());
         ui->xlcdNumber->display(m_chartsManager->getX());
@@ -126,31 +126,31 @@ QByteArray MainWindow::parseCommandString(const QString &cmd)
 {
     QByteArray result;
 
-    // Удаляем пробелы
+    // Remove spaces
     QString clean = cmd.simplified();
     clean.remove(" ");
 
-    // Поддерживаемые форматы:
-    // 1. "98 00 01" → 0x98 0x00 0x01
-    // 2. "0x98 0x00 0x01" → 0x98 0x00 0x01
-    // 3. "980001" → 0x98 0x00 0x01
+    // Supported formats:
+    // 1. "98 00 01" -> 0x98 0x00 0x01
+    // 2. "0x98 0x00 0x01" -> 0x98 0x00 0x01
+    // 3. "980001" -> 0x98 0x00 0x01
 
     if (clean.startsWith("0x")) {
-        // Формат: "0x98 0x00 0x01"
+        // Format: "0x98 0x00 0x01"
         QStringList parts = cmd.split(' ', Qt::SkipEmptyParts);
         for (const QString &part : parts) {
             bool ok;
-            uint8_t byte = part.toUInt(&ok, 0);  // 0 = автоопределение (0x, 0b, 0o)
+            uint8_t byte = part.toUInt(&ok, 0);  // 0 = auto (0x, 0b, 0o)
             if (ok) {
                 result.append(static_cast<char>(byte));
             }
         }
     } else if (clean.length() % 2 == 0 && clean.contains(QRegularExpression("^[0-9A-Fa-f]+$"))) {
-        // Формат: "980001" (чистый hex)
+        // Format: "980001" (hex)
         QByteArray hexData = QByteArray::fromHex(clean.toUtf8());
         result = hexData;
     } else {
-        // Формат: "98 00 01" (без 0x)
+        // Format: "98 00 01" (without 0x)
         QStringList parts = cmd.split(' ', Qt::SkipEmptyParts);
         for (const QString &part : parts) {
             bool ok;
@@ -167,37 +167,30 @@ QByteArray MainWindow::parseCommandString(const QString &cmd)
 void MainWindow::onCmdSendClicked()
 {
     if (!m_i2cManager.isConnected()) {
-        QMessageBox::warning(this, "Ошибка", "Не подключено!");
+        QMessageBox::warning(this, "Error", "No connected!");
         return;
     }
 
     QString cmdText = ui->commandObject->text();
     if (cmdText.isEmpty()) {
-        QMessageBox::warning(this, "Ошибка", "Введите команду!");
+        QMessageBox::warning(this, "Error", "Input the command!");
         return;
     }
 
     QByteArray command = parseCommandString(cmdText);
 
     if (command.isEmpty()) {
-        QMessageBox::warning(this, "Ошибка",
-                             "Неверный формат команды!\n"
-                             "Поддерживаемые форматы:\n"
-                             "- 0x98 0x00 0x01\n"
-                             "- 98 00 01\n"
-                             "- 980001");
+        QMessageBox::warning(this, "Error",
+                             "Wrong format of cmd!\n"
+                             "Supported formats:\n"
+                             "- 0x01 0x98 0x00 0x01\n"
+                             "- 01 98 00 01\n"
+                             "- 01980001");
         return;
     }
 
-    // Отправляем
+    // Send command to I2C
     m_i2cManager.writeRegister(command);
-
-    // Добавляем в лог
-    QString hex;
-    for (int i = 0; i < command.size(); ++i) {
-        hex += QString("0x%1 ").arg(static_cast<uint8_t>(command[i]), 2, 16, QChar('0'));
-    }
-    ui->sentText->append("> " + hex);
 }
 
 
@@ -206,7 +199,7 @@ void MainWindow::onCmdSendClicked()
 void MainWindow::onBaudrateBoxChanged(int value){
     m_baudRate = value;
 
-    // Используем метод ToolBar для обновления комбобокса
+    // Use method ToolBar to update combobox
     if (m_toolBar) {
         m_toolBar->updateBaudrateCombo(value);
     }
@@ -220,7 +213,6 @@ void MainWindow::onConnectClicked(){
     if(m_i2cManager.isConnected()){
         m_i2cManager.disconnect();
         m_timer->stop();
-        //m_statTimer->stop();
         ui->connectButton->setText("Connect");
         if (m_toolBar) {
             m_toolBar->setConnectActionText("Connect");
@@ -235,7 +227,6 @@ void MainWindow::onConnectClicked(){
         ui->connectButton->setText("Disconnect");
         m_toolBar->setConnectActionText("Disconnect");
         m_timer->start(1000);
-        //if(m_statFlag) m_statTimer->start(1000);
         qDebug() << "Port is open:" << port;
         emit connectClick();
     }
@@ -247,7 +238,7 @@ void MainWindow::onConnectClicked(){
 }
 void MainWindow::onStatBoxChanged(){
     if(ui->statBox->isChecked()){
-        ui->cmdSendButton->setEnabled(false);
+        ui->cmdSendButton->setEnabled(false); // turn off button that is responsible for sending of command
         m_statFlag = true;
         emit statIsTurnedOn();
     }

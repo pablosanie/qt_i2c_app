@@ -15,8 +15,8 @@ class InputDialog : public QDialog
 public:
     explicit InputDialog(QWidget *parent = nullptr);
     // --- Setters ---
-    void setLabelText(const QString &text);
-    void setValue(int value);
+    void setLabelText(const QString &text); //
+    void setValue(int value); // set baudrate
     // --- Getters
     int getValue() const;
 private slots:
@@ -24,9 +24,9 @@ private slots:
     void onCancelClicked();
 private:
     QLabel *m_label;
-    QSpinBox *m_spinBox;
-    QPushButton *m_okButton;
-    QPushButton *m_cancelButton;
+    QSpinBox *m_spinBox; // baudrate
+    QPushButton *m_okButton; // ok
+    QPushButton *m_cancelButton; // cancel
     int m_result;
 };
 

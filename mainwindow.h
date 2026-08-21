@@ -41,22 +41,22 @@ public:
     // --- Setters ---
     void setBaudrate(int value);
 signals:
-    void statIsTurnedOn();
-    void statIsTurnedOff();
-    void disconnectClick();
-    void connectClick();
+    void statIsTurnedOn(); // stat flag is turned on
+    void statIsTurnedOff(); // stat flag is turned off
+    void disconnectClick(); // user clicked to disconnect
+    void connectClick(); // user clicked to connect
 private:
     // --- UI ---
     Ui::MainWindow *ui;
-    ToolBar *m_toolBar;
-    bool m_statFlag;
+    ToolBar *m_toolBar; // toolbar class
+    bool m_statFlag; // state of stat flag
 
-    QTimer *m_timer;
-    qint64 m_timeCounter;
-    int m_baudRate;
-    quint8 m_address;
-    ChartsManager *m_chartsManager;
-    I2CM m_i2cManager;
+    QTimer *m_timer; // timer
+    qint64 m_timeCounter; // counter
+    int m_baudRate; // baudrate of I2CM
+    quint8 m_address; // address of I2C slave device
+    ChartsManager *m_chartsManager; // XYZ chart class
+    I2CM m_i2cManager; // I2C device class
 
 private slots:
     void onConnected();

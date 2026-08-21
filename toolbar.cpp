@@ -15,9 +15,7 @@ ToolBar::ToolBar(MainWindow *parent)
 
 QToolBar* ToolBar::createToolBar(){
     QToolBar *ptb = new QToolBar("Toolbar");
-    m_connectAction = ptb->addAction("Подключить", this, &ToolBar::onConnectActionTriggered);
-    //m_generatorAction = ptb->addAction("Генератор (включить)", this, &MainWindow::onGeneratorClicked);
-    //ptb->addAction("Отправить пакет", this, &MainWindow::onStringGeneratorClicked);
+    m_connectAction = ptb->addAction("Connect", this, &ToolBar::onConnectActionTriggered);
     ptb->addSeparator();
     m_scaleBox = new QComboBox(ptb);
     m_scaleBox->addItem("Baudrate: 100000 byte/s");
@@ -39,7 +37,7 @@ QToolBar* ToolBar::createToolBar(){
                 int value = dialog.getValue();
                 m_baudRate = value;
                 m_mainWindow->setBaudrate(value);
-                qDebug() << "Установлен baudrate:" << value;
+                qDebug() << "Setted baudrate:" << value;
             }
         }
     });
