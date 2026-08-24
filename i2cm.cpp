@@ -34,9 +34,9 @@ void I2CM::parseData(const QVector<quint8> &line)
 {
     if (line.size() < 3) return;
 
-    quint8 x = line[0];
-    quint8 y = line[1];
-    quint8 z = line[2];
+    quint8 x = line[1];
+    quint8 y = line[2];
+    quint8 z = line[3];
 
     qint8 x_signed = 0, y_signed = 0, z_signed = 0;
     bool changed = false;
