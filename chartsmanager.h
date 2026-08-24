@@ -5,13 +5,13 @@
 #include <QObject>
 #include <QWidget>
 
-class MainWindow;
+class GraphWindow;
 
 class ChartsManager : public QObject
 {
     Q_OBJECT
 public:
-    explicit ChartsManager(MainWindow *parent = nullptr);
+    explicit ChartsManager(GraphWindow *parent = nullptr);
     ~ChartsManager();
     void setupChart(QChartView *chartView);
     void updateData(qint64 timer);
@@ -23,7 +23,7 @@ public:
     double getY();
     double getZ();
 private:
-    MainWindow *m_mainWindow;
+    GraphWindow *m_mainWindow;
     QChart *m_chart;
     QLineSeries *m_series_x;
     QLineSeries *m_series_y;
@@ -32,6 +32,8 @@ private:
     double m_x;
     double m_y;
     double m_z;
+private slots:
+    void onXYZsent(double gx, double gy, double gz);
 };
 
 #endif // CHARTSMANAGER_H

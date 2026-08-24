@@ -9,14 +9,11 @@
 #ifndef UI_MAINWINDOW_H
 #define UI_MAINWINDOW_H
 
-#include <QtCharts/QChartView>
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
-#include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHBoxLayout>
-#include <QtWidgets/QLCDNumber>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QMainWindow>
@@ -40,26 +37,17 @@ public:
     QHBoxLayout *horizontalLayout_3;
     QLabel *label_2;
     QSpinBox *baudrateBox;
-    QHBoxLayout *horizontalLayout_2;
-    QLabel *label;
-    QSpinBox *addressBox;
     QHBoxLayout *horizontalLayout;
     QPushButton *refreshButton;
     QComboBox *portComboBox;
     QPushButton *connectButton;
     QTextBrowser *receivedText;
-    QCheckBox *statBox;
-    QHBoxLayout *horizontalLayout_5;
-    QLCDNumber *xlcdNumber;
-    QLCDNumber *ylcdNumber;
-    QLCDNumber *zlcdNumber;
     QSpacerItem *verticalSpacer;
     QTextBrowser *sentText;
     QHBoxLayout *horizontalLayout_4;
     QLabel *label_3;
     QLineEdit *commandObject;
     QPushButton *cmdSendButton;
-    QChartView *chart;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -93,23 +81,6 @@ public:
 
         verticalLayout_2->addLayout(horizontalLayout_3);
 
-        horizontalLayout_2 = new QHBoxLayout();
-        horizontalLayout_2->setObjectName("horizontalLayout_2");
-        label = new QLabel(centralwidget);
-        label->setObjectName("label");
-
-        horizontalLayout_2->addWidget(label);
-
-        addressBox = new QSpinBox(centralwidget);
-        addressBox->setObjectName("addressBox");
-        addressBox->setMinimum(153);
-        addressBox->setMaximum(255);
-
-        horizontalLayout_2->addWidget(addressBox);
-
-
-        verticalLayout_2->addLayout(horizontalLayout_2);
-
         horizontalLayout = new QHBoxLayout();
         horizontalLayout->setObjectName("horizontalLayout");
         refreshButton = new QPushButton(centralwidget);
@@ -139,32 +110,6 @@ public:
         receivedText->setSizePolicy(sizePolicy);
 
         verticalLayout_2->addWidget(receivedText);
-
-        statBox = new QCheckBox(centralwidget);
-        statBox->setObjectName("statBox");
-        statBox->setChecked(true);
-
-        verticalLayout_2->addWidget(statBox);
-
-        horizontalLayout_5 = new QHBoxLayout();
-        horizontalLayout_5->setObjectName("horizontalLayout_5");
-        xlcdNumber = new QLCDNumber(centralwidget);
-        xlcdNumber->setObjectName("xlcdNumber");
-
-        horizontalLayout_5->addWidget(xlcdNumber);
-
-        ylcdNumber = new QLCDNumber(centralwidget);
-        ylcdNumber->setObjectName("ylcdNumber");
-
-        horizontalLayout_5->addWidget(ylcdNumber);
-
-        zlcdNumber = new QLCDNumber(centralwidget);
-        zlcdNumber->setObjectName("zlcdNumber");
-
-        horizontalLayout_5->addWidget(zlcdNumber);
-
-
-        verticalLayout_2->addLayout(horizontalLayout_5);
 
         verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
 
@@ -199,17 +144,7 @@ public:
         verticalLayout_2->addLayout(horizontalLayout_4);
 
 
-        gridLayout->addLayout(verticalLayout_2, 1, 0, 1, 1);
-
-        chart = new QChartView(centralwidget);
-        chart->setObjectName("chart");
-        QSizePolicy sizePolicy1(QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Expanding);
-        sizePolicy1.setHorizontalStretch(0);
-        sizePolicy1.setVerticalStretch(0);
-        sizePolicy1.setHeightForWidth(chart->sizePolicy().hasHeightForWidth());
-        chart->setSizePolicy(sizePolicy1);
-
-        gridLayout->addWidget(chart, 0, 1, 2, 1);
+        gridLayout->addLayout(verticalLayout_2, 0, 0, 1, 1);
 
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
@@ -229,10 +164,8 @@ public:
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         label_2->setText(QCoreApplication::translate("MainWindow", "Baudrate", nullptr));
-        label->setText(QCoreApplication::translate("MainWindow", "Address", nullptr));
         refreshButton->setText(QCoreApplication::translate("MainWindow", "Refresh", nullptr));
         connectButton->setText(QCoreApplication::translate("MainWindow", "Connect", nullptr));
-        statBox->setText(QCoreApplication::translate("MainWindow", "Get stats", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "CMD", nullptr));
         cmdSendButton->setText(QCoreApplication::translate("MainWindow", "Send", nullptr));
     } // retranslateUi

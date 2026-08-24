@@ -1,12 +1,13 @@
 #include "chartsmanager.h"
+#include "graphwindow.h"
 #include <QMenu>
 #include <QFileDialog>
 #include <QTextStream>
 #include <QMessageBox>
 #include <QDebug>
 
-ChartsManager::ChartsManager(MainWindow *parent) : m_mainWindow(parent){
-
+ChartsManager::ChartsManager(GraphWindow *parent) : m_mainWindow(parent){
+    connect(m_i) // доделать
 }
 
 ChartsManager::~ChartsManager() {
@@ -84,4 +85,11 @@ double ChartsManager::getY(){
 
 double ChartsManager::getZ(){
     return m_z;
+}
+
+// --- Slots ---
+void ChartsManager::onXYZsent(double gx, double gy, double gz){
+    setX(gx);
+    setY(gy);
+    setZ(gz);
 }

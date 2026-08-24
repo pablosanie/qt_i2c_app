@@ -15,7 +15,7 @@ class I2CM : public QObject, public SerialInterface
 {
      Q_OBJECT
 public:
-    I2CM(ChartsManager *chartManager, QObject *parent);
+    I2CM(QObject *parent);
     ~I2CM();
     bool openPort(const QString &port, int baudRate) override;
     void disconnect() override;
@@ -35,8 +35,8 @@ signals:
     void errorOccurred(const QString &error);
     void dataSent(const QByteArray &data);
     void dataRead(const QByteArray &data);
+    void sendXYZtoChart(double gx, double gy, double gz);
 private:
-    ChartsManager *m_chartManager = nullptr;
     QByteArray m_buffer;
     static constexpr double GRAVITY = 9.6;        // m/s^2
     static constexpr double SENSITIVITY = 21.33;  // count/g

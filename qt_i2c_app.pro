@@ -8,6 +8,7 @@ CONFIG += c++17
 
 SOURCES += \
     chartsmanager.cpp \
+    graphwindow.cpp \
     i2cm.cpp \
     inputdialog.cpp \
     main.cpp \
@@ -17,6 +18,7 @@ SOURCES += \
 
 HEADERS += \
     chartsmanager.h \
+    graphwindow.h \
     i2cm.h \
     inputdialog.h \
     mainwindow.h \
@@ -24,6 +26,7 @@ HEADERS += \
     toolbar.h
 
 FORMS += \
+    graphwindow.ui \
     mainwindow.ui
 
 # Default rules for deployment.

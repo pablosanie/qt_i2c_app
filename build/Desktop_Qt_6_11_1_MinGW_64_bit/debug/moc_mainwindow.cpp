@@ -72,7 +72,6 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "onConnected",
         "onRefreshClicked",
         "onDisconnected",
-        "onTimer",
         "onConnectClicked",
         "onBaudrateBoxChanged",
         "value",
@@ -80,8 +79,7 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "onCmdSendClicked",
         "onDataSent",
         "data",
-        "onDataRead",
-        "onStatBoxChanged"
+        "onDataRead"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -99,30 +97,26 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onDisconnected'
         QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onTimer'
-        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onConnectClicked'
-        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onBaudrateBoxChanged'
-        QtMocHelpers::SlotData<void(int)>(11, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 12 },
+        QtMocHelpers::SlotData<void(int)>(10, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 11 },
         }}),
         // Slot 'onAddressBoxChanged'
-        QtMocHelpers::SlotData<void(int)>(13, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 12 },
+        QtMocHelpers::SlotData<void(int)>(12, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 11 },
         }}),
         // Slot 'onCmdSendClicked'
-        QtMocHelpers::SlotData<void()>(14, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onDataSent'
-        QtMocHelpers::SlotData<void(const QByteArray &)>(15, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::QByteArray, 16 },
+        QtMocHelpers::SlotData<void(const QByteArray &)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QByteArray, 15 },
         }}),
         // Slot 'onDataRead'
-        QtMocHelpers::SlotData<void(const QByteArray &)>(17, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::QByteArray, 16 },
+        QtMocHelpers::SlotData<void(const QByteArray &)>(16, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::QByteArray, 15 },
         }}),
-        // Slot 'onStatBoxChanged'
-        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -153,14 +147,12 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 4: _t->onConnected(); break;
         case 5: _t->onRefreshClicked(); break;
         case 6: _t->onDisconnected(); break;
-        case 7: _t->onTimer(); break;
-        case 8: _t->onConnectClicked(); break;
-        case 9: _t->onBaudrateBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 10: _t->onAddressBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
-        case 11: _t->onCmdSendClicked(); break;
-        case 12: _t->onDataSent((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
-        case 13: _t->onDataRead((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
-        case 14: _t->onStatBoxChanged(); break;
+        case 7: _t->onConnectClicked(); break;
+        case 8: _t->onBaudrateBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 9: _t->onAddressBoxChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 10: _t->onCmdSendClicked(); break;
+        case 11: _t->onDataSent((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
+        case 12: _t->onDataRead((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
         default: ;
         }
     }
@@ -195,14 +187,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 15)
+        if (_id < 13)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 15;
+        _id -= 13;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 15)
+        if (_id < 13)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 15;
+        _id -= 13;
     }
     return _id;
 }

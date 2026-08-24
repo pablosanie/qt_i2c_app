@@ -1,9 +1,7 @@
 #include "i2cm.h"
-#include "chartsmanager.h"
 
-I2CM::I2CM(ChartsManager *chartManager, QObject *parent)
-    : QObject(parent),
-    m_chartManager(chartManager)
+I2CM::I2CM(QObject *parent)
+    : QObject(parent)
 {
     m_serial = new QSerialPort(this);
 
@@ -32,8 +30,11 @@ bool I2CM::openPort(const QString &port, int baudRate)
 
 void I2CM::parseData(const QVector<quint8> &line)
 {
-    if (line.size() < 3) return;
-
+    if (line.size() < 4) return;
+    if (line[0] != 0xAA) {
+        qDebug() << "parseData: bad status =" << line[0];
+        return;
+    }
     quint8 x = line[1];
     quint8 y = line[2];
     quint8 z = line[3];
@@ -83,11 +84,12 @@ void I2CM::parseData(const QVector<quint8> &line)
     double gy = static_cast<double>(y_signed) * GRAVITY / SENSITIVITY;
     double gz = static_cast<double>(z_signed) * GRAVITY / SENSITIVITY;
 
-    if (m_chartManager) {
-        m_chartManager->setX(gx);
-        m_chartManager->setY(gy);
-        m_chartManager->setZ(gz);
-    }
+    // if (m_chartManager) { // ПЕРЕДЕЛАТЬ В СИИГНАЛЫ
+    //     m_chartManager->setX(gx);
+    //     m_chartManager->setY(gy);
+    //     m_chartManager->setZ(gz);
+    // }
+    emit sendXYZtoChart(gx, gy, gz);
 
     emit dataUpdated(x_signed, y_signed, z_signed);
 }

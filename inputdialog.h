@@ -28,6 +28,7 @@ private:
     QPushButton *m_okButton; // ok
     QPushButton *m_cancelButton; // cancel
     int m_result;
+
 };
 
 #endif // INPUTDIALOG_H

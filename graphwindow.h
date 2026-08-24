@@ -1,0 +1,35 @@
+#ifndef GRAPHWINDOW_H
+#define GRAPHWINDOW_H
+
+#include <QWidget>
+#include <QtCharts>
+#include "chartsmanager.h"
+#include "i2cm.h"
+
+QT_BEGIN_NAMESPACE
+namespace Ui { class GraphWindow; }
+QT_END_NAMESPACE
+
+class GraphWindow : public QWidget
+{
+    Q_OBJECT
+public:
+    explicit GraphWindow(QWidget *parent = nullptr);
+    ~GraphWindow();
+    ChartsManager* chartsManager() { return m_chartsManager; }
+private:
+    Ui::GraphWindow *ui;
+    ChartsManager *m_chartsManager;
+    QTimer *m_timer; // timer
+    qint64 m_timeCounter; // counter
+    uint8_t m_address;
+
+
+    bool m_statFlag; // state of stat flag
+    I2CM *m_i2cManager;
+private slots:
+    void onTimer();
+signals:
+};
+
+#endif // GRAPHWINDOW_H

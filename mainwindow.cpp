@@ -1,6 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "chartsmanager.h"
+#include "graphwindow.h".h"
 #include <QRegularExpression>
 
 MainWindow::MainWindow(QWidget *parent)
@@ -14,7 +14,6 @@ MainWindow::MainWindow(QWidget *parent)
     , m_baudRate(100000)
     , m_address(153)
 
-    , m_chartsManager(new ChartsManager(this))
 
 
 
@@ -24,31 +23,31 @@ MainWindow::MainWindow(QWidget *parent)
 
 {
     ui->setupUi(this);
-
+    m_graphWindow = new GraphWindow(this);
     // Spinboxes
     ui->baudrateBox->setMinimum(0);
     ui->baudrateBox->setValue(100000);
     ui->baudrateBox->setMaximum(400000);
 
-    ui->addressBox->setMinimum(0);
-    ui->addressBox->setValue(153);
-    ui->addressBox->setMaximum(255);
+    // ui->addressBox->setMinimum(0);
+    // ui->addressBox->setValue(153);
+    // ui->addressBox->setMaximum(255);
 
 
 
 
     // Chart
-    m_chartsManager->setupChart(ui->chart);
-    ui->statBox->setChecked(false);
+    // m_chartsManager->setupChart(ui->chart);
+    // ui->statBox->setChecked(false);
 
     // Ports
     populatePorts();
 
     addToolBar(Qt::TopToolBarArea, m_toolBar->createToolBar());
     // Signals
-    connect(m_timer, &QTimer::timeout, this, &MainWindow::onTimer);
+    //connect(m_timer, &QTimer::timeout, this, &MainWindow::onTimer);
     connect(ui->baudrateBox, &QSpinBox::valueChanged, this, &MainWindow::onBaudrateBoxChanged);
-    connect(ui->addressBox, &QSpinBox::valueChanged, this, &MainWindow::onAddressBoxChanged);
+    // connect(ui->addressBox, &QSpinBox::valueChanged, this, &MainWindow::onAddressBoxChanged);
     connect(ui->connectButton, &QPushButton::clicked, this, &MainWindow::onConnectClicked);
     connect(m_toolBar, &ToolBar::connectRequest,
             this, &MainWindow::onConnectClicked);
@@ -59,7 +58,7 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::onDataSent); // when data is sent, it writes to text browser
     connect(&m_i2cManager, &I2CM::dataRead,
             this, &MainWindow::onDataRead); // when data is gotten, it writes to text browser
-    connect(ui->statBox, &QCheckBox::checkStateChanged, this, &MainWindow::onStatBoxChanged);
+    // connect(ui->statBox, &QCheckBox::checkStateChanged, this, &MainWindow::onStatBoxChanged);
     connect(this, &MainWindow::connectClick, this, &MainWindow::onConnected);
     connect(this, &MainWindow::disconnectClick, this, &MainWindow::onDisconnected);
     connect(ui->refreshButton, &QPushButton::clicked, this, &MainWindow::onRefreshClicked);
@@ -79,34 +78,16 @@ void MainWindow::populatePorts(){ // populating COM ports
 }
 
 void MainWindow::onConnected(){
-    ui->addressBox->setEnabled(false);
+    // ui->addressBox->setEnabled(false);
     ui->baudrateBox->setEnabled(false);
     ui->refreshButton->setEnabled(false);
     ui->portComboBox->setEnabled(false);
 }
 void MainWindow::onDisconnected(){
-    ui->addressBox->setEnabled(true);
+    // ui->addressBox->setEnabled(true);
     ui->baudrateBox->setEnabled(true);
     ui->refreshButton->setEnabled(true);
     ui->portComboBox->setEnabled(true);
-}
-
-void MainWindow::onTimer(){ // timer's updating
-    m_timeCounter++;
-
-    if(ui->statBox->isChecked()){ // if flag is checked, send cmd to i2c with inputed addr
-        QByteArray data;
-        data.append(static_cast<char>(m_address));
-        data.append(static_cast<char>(0x00)); // address of X
-        data.append(static_cast<char>(0x00)); // for X
-        data.append(static_cast<char>(0x00)); // for Y
-        data.append(static_cast<char>(0x00)); // for Z
-        m_i2cManager.sendData(data);
-        m_chartsManager->updateData(getTimeCounter());
-        ui->xlcdNumber->display(m_chartsManager->getX());
-        ui->ylcdNumber->display(m_chartsManager->getY());
-        ui->zlcdNumber->display(m_chartsManager->getZ());
-    }
 }
 
 void MainWindow::onDataSent(const QByteArray &data)
@@ -244,18 +225,18 @@ void MainWindow::onConnectClicked(){
 void MainWindow::onRefreshClicked(){
     populatePorts();
 }
-void MainWindow::onStatBoxChanged(){
-    if(ui->statBox->isChecked()){
-        ui->cmdSendButton->setEnabled(false); // turn off button that is responsible for sending of command
-        m_statFlag = true;
-        emit statIsTurnedOn();
-    }
-    else{
-        ui->cmdSendButton->setEnabled(true);
-        m_statFlag = false;
-        emit statIsTurnedOff();
-    }
-}
+// void MainWindow::onStatBoxChanged(){
+//     if(ui->statBox->isChecked()){
+//         ui->cmdSendButton->setEnabled(false); // turn off button that is responsible for sending of command
+//         m_statFlag = true;
+//         emit statIsTurnedOn();
+//     }
+//     else{
+//         ui->cmdSendButton->setEnabled(true);
+//         m_statFlag = false;
+//         emit statIsTurnedOff();
+//     }
+// }
 
 /* --- Getters --- */
 int MainWindow::getBaudrate(){

@@ -56,19 +56,20 @@ private:
     int m_baudRate; // baudrate of I2CM
     quint8 m_address; // address of I2C slave device
     ChartsManager *m_chartsManager; // XYZ chart class
+    GraphWindow *m_graphWindow;
     I2CM m_i2cManager; // I2C device class
 
 private slots:
     void onConnected();
     void onRefreshClicked();
     void onDisconnected();
-    void onTimer();
+    //void onTimer();
     void onConnectClicked();
     void onBaudrateBoxChanged(int value);
     void onAddressBoxChanged(int value);
     void onCmdSendClicked();
     void onDataSent(const QByteArray &data);
     void onDataRead(const QByteArray &data);
-    void onStatBoxChanged();
+    //void onStatBoxChanged();
 };
 #endif // MAINWINDOW_H
