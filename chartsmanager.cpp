@@ -29,7 +29,7 @@ void ChartsManager::setupChart(QChartView *chartView){
     axisX->setRange(0,60);
 
     QValueAxis *axisY = new QValueAxis();
-    axisY->setTitleText("Acceleration (m/s2");
+    axisY->setTitleText("Acceleration (m/s^2)");
     axisY->setRange(-15,15);
 
     // Axises's positions

@@ -44,6 +44,7 @@ public:
     QLabel *label;
     QSpinBox *addressBox;
     QHBoxLayout *horizontalLayout;
+    QPushButton *refreshButton;
     QComboBox *portComboBox;
     QPushButton *connectButton;
     QTextBrowser *receivedText;
@@ -111,6 +112,11 @@ public:
 
         horizontalLayout = new QHBoxLayout();
         horizontalLayout->setObjectName("horizontalLayout");
+        refreshButton = new QPushButton(centralwidget);
+        refreshButton->setObjectName("refreshButton");
+
+        horizontalLayout->addWidget(refreshButton);
+
         portComboBox = new QComboBox(centralwidget);
         portComboBox->setObjectName("portComboBox");
 
@@ -224,6 +230,7 @@ public:
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         label_2->setText(QCoreApplication::translate("MainWindow", "Baudrate", nullptr));
         label->setText(QCoreApplication::translate("MainWindow", "Address", nullptr));
+        refreshButton->setText(QCoreApplication::translate("MainWindow", "Refresh", nullptr));
         connectButton->setText(QCoreApplication::translate("MainWindow", "Connect", nullptr));
         statBox->setText(QCoreApplication::translate("MainWindow", "Get stats", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "CMD", nullptr));

@@ -60,6 +60,7 @@ private:
 
 private slots:
     void onConnected();
+    void onRefreshClicked();
     void onDisconnected();
     void onTimer();
     void onConnectClicked();

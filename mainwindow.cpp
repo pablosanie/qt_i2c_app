@@ -62,6 +62,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->statBox, &QCheckBox::checkStateChanged, this, &MainWindow::onStatBoxChanged);
     connect(this, &MainWindow::connectClick, this, &MainWindow::onConnected);
     connect(this, &MainWindow::disconnectClick, this, &MainWindow::onDisconnected);
+    connect(ui->refreshButton, &QPushButton::clicked, this, &MainWindow::onRefreshClicked);
 }
 
 
@@ -80,10 +81,14 @@ void MainWindow::populatePorts(){ // populating COM ports
 void MainWindow::onConnected(){
     ui->addressBox->setEnabled(false);
     ui->baudrateBox->setEnabled(false);
+    ui->refreshButton->setEnabled(false);
+    ui->portComboBox->setEnabled(false);
 }
 void MainWindow::onDisconnected(){
     ui->addressBox->setEnabled(true);
     ui->baudrateBox->setEnabled(true);
+    ui->refreshButton->setEnabled(true);
+    ui->portComboBox->setEnabled(true);
 }
 
 void MainWindow::onTimer(){ // timer's updating
@@ -91,7 +96,6 @@ void MainWindow::onTimer(){ // timer's updating
 
     if(ui->statBox->isChecked()){ // if flag is checked, send cmd to i2c with inputed addr
         QByteArray data;
-        data.append(static_cast<char>(0x01));
         data.append(static_cast<char>(m_address));
         data.append(static_cast<char>(0x00)); // address of X
         data.append(static_cast<char>(0x00)); // for X
@@ -164,6 +168,10 @@ QByteArray MainWindow::parseCommandString(const QString &cmd)
     return result;
 }
 
+
+
+
+/* --- Slots --- */
 void MainWindow::onCmdSendClicked()
 {
     if (!m_i2cManager.isConnected()) {
@@ -192,9 +200,6 @@ void MainWindow::onCmdSendClicked()
     // Send command to I2C
     m_i2cManager.writeRegister(command);
 }
-
-
-/* --- Slots --- */
 
 void MainWindow::onBaudrateBoxChanged(int value){
     m_baudRate = value;
@@ -235,6 +240,9 @@ void MainWindow::onConnectClicked(){
         qDebug() << "Connection error:" << m_i2cManager.getSerial()->errorString();
         QMessageBox::warning(0, "Warning", "Connection error\n" + m_i2cManager.getSerial()->errorString());
     }
+}
+void MainWindow::onRefreshClicked(){
+    populatePorts();
 }
 void MainWindow::onStatBoxChanged(){
     if(ui->statBox->isChecked()){
