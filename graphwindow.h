@@ -14,7 +14,7 @@ class GraphWindow : public QWidget
 {
     Q_OBJECT
 public:
-    explicit GraphWindow(QWidget *parent = nullptr);
+    explicit GraphWindow(QWidget *parent = nullptr, I2CM *i2cm_manager = nullptr);
     ~GraphWindow();
     ChartsManager* chartsManager() { return m_chartsManager; }
 private:

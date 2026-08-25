@@ -1,6 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "graphwindow.h".h"
+#include "graphwindow.h"
 #include <QRegularExpression>
 
 MainWindow::MainWindow(QWidget *parent)
@@ -19,11 +19,15 @@ MainWindow::MainWindow(QWidget *parent)
 
 
 
-    , m_i2cManager(m_chartsManager, this)
+    , m_i2cManager(this)
 
 {
     ui->setupUi(this);
-    m_graphWindow = new GraphWindow(this);
+    qDebug() << "MainWindow: create graphwindow...";
+    m_graphWindow = new GraphWindow(this, &m_i2cManager);
+    qDebug() << "MainWindow: show graphwindow...";
+    //m_graphWindow->show();
+
     // Spinboxes
     ui->baudrateBox->setMinimum(0);
     ui->baudrateBox->setValue(100000);
@@ -62,6 +66,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(this, &MainWindow::connectClick, this, &MainWindow::onConnected);
     connect(this, &MainWindow::disconnectClick, this, &MainWindow::onDisconnected);
     connect(ui->refreshButton, &QPushButton::clicked, this, &MainWindow::onRefreshClicked);
+    connect(m_toolBar, &ToolBar::showGraphRequest,
+            this, &MainWindow::onShowGraphClicked);
 }
 
 
@@ -74,6 +80,15 @@ void MainWindow::populatePorts(){ // populating COM ports
     ui->portComboBox->clear();
     for(const QSerialPortInfo &info : QSerialPortInfo::availablePorts()){
         ui->portComboBox->addItem(info.portName());
+    }
+}
+
+void MainWindow::onShowGraphClicked()
+{
+    if (m_graphWindow) {
+        m_graphWindow->show();
+        m_graphWindow->raise();
+        m_graphWindow->activateWindow();
     }
 }
 

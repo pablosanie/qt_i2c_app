@@ -1,13 +1,17 @@
 #include "chartsmanager.h"
 #include "graphwindow.h"
+#include "i2cm.h"
 #include <QMenu>
 #include <QFileDialog>
 #include <QTextStream>
 #include <QMessageBox>
 #include <QDebug>
 
-ChartsManager::ChartsManager(GraphWindow *parent) : m_mainWindow(parent){
-    connect(m_i) // доделать
+ChartsManager::ChartsManager(GraphWindow *parent, I2CM *i2cm_manager) : m_mainWindow(parent)
+    , m_i2cManager(i2cm_manager)
+
+{
+    if(m_i2cManager)connect(m_i2cManager, &I2CM::sendXYZtoChart, this, &ChartsManager::onXYZsent); //
 }
 
 ChartsManager::~ChartsManager() {
@@ -15,15 +19,23 @@ ChartsManager::~ChartsManager() {
 }
 
 void ChartsManager::setupChart(QChartView *chartView){
+    qDebug() << "ChartsManager::setupChart start";
     m_series_x = new QLineSeries();
+    qDebug() << "m_series_x created";
+
     m_series_y = new QLineSeries();
+    qDebug() << "m_series_y created";
+
     m_series_z = new QLineSeries();
+    qDebug() << "m_series_z created";
 
     m_chart = new QChart();
+    qDebug() << "m_chart created";
 
     m_chart->addSeries(m_series_x);
     m_chart->addSeries(m_series_y);
     m_chart->addSeries(m_series_z);
+    qDebug() << "series added to chart";
 
     QValueAxis *axisX = new QValueAxis();
     axisX->setTitleText("Time (s)");
@@ -42,6 +54,7 @@ void ChartsManager::setupChart(QChartView *chartView){
     m_series_y->attachAxis(axisY);
     m_series_z->attachAxis(axisX);
     m_series_z->attachAxis(axisY);
+    qDebug() << "axes attached";
 
     // Axises's names
     m_series_x->setName("x");
@@ -49,8 +62,17 @@ void ChartsManager::setupChart(QChartView *chartView){
     m_series_z->setName("z");
 
     // Set chart into QChartView
+    qDebug() << "setting chart to view...";
+    qDebug() << "chartView =" << chartView;
+
+    if (!chartView) {
+        qDebug() << "ERROR: chartView is nullptr!";
+        return;
+    }
     chartView->setChart(m_chart);
     chartView->setRenderHint(QPainter::Antialiasing);
+    qDebug() << "ChartsManager::setupChart finished";
+
 }
 void ChartsManager::updateData(qint64 timerCounter){ // updates chart
     m_series_x->append(timerCounter, m_x); // (t, Acc)

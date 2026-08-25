@@ -63,10 +63,19 @@ template <> constexpr inline auto ChartsManager::qt_create_metaobjectdata<qt_met
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "ChartsManager"
+        "ChartsManager",
+        "onXYZsent",
+        "",
+        "gx",
+        "gy",
+        "gz"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Slot 'onXYZsent'
+        QtMocHelpers::SlotData<void(double, double, double)>(1, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Double, 3 }, { QMetaType::Double, 4 }, { QMetaType::Double, 5 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -88,10 +97,12 @@ Q_CONSTINIT const QMetaObject ChartsManager::staticMetaObject = { {
 void ChartsManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<ChartsManager *>(_o);
-    (void)_t;
-    (void)_c;
-    (void)_id;
-    (void)_a;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->onXYZsent((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
+        default: ;
+        }
+    }
 }
 
 const QMetaObject *ChartsManager::metaObject() const
@@ -110,6 +121,18 @@ void *ChartsManager::qt_metacast(const char *_clname)
 int ChartsManager::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QObject::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 1)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 1;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 1)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 1;
+    }
     return _id;
 }
 QT_WARNING_POP

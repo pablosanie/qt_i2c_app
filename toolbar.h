@@ -18,15 +18,18 @@ public:
     void setConnectActionText(const QString &text);
 signals:
     void connectRequest(); // signal for a request to get the connection
+    void showGraphRequest();
 private slots:
     void onConnectActionTriggered();
     void onConnected();
     void onDisconnected();
+    void onShowGraphTriggered();
 private:
     MainWindow *m_mainWindow;
     QToolBar *m_toolBar;
     QAction *m_connectAction;
     QComboBox *m_scaleBox;
+    QAction *m_showGraphAction;
     int m_baudRate;
 
 

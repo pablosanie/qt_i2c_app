@@ -2,11 +2,9 @@
 #define I2CM_H
 
 #include "serialinterface.h"
-#include "chartsmanager.h"
 #include <QSerialPort>
 #include <QSemaphore>
 #include <QObject>
-#include <QSerialPort>
 #include <QByteArray>
 #include <QVector>
 #include <QDebug>

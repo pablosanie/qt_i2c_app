@@ -60,6 +60,7 @@ private:
     I2CM m_i2cManager; // I2C device class
 
 private slots:
+    void onShowGraphClicked();
     void onConnected();
     void onRefreshClicked();
     void onDisconnected();

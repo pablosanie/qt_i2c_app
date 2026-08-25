@@ -5,13 +5,14 @@
 #include <QObject>
 #include <QWidget>
 
+class I2CM;
 class GraphWindow;
 
 class ChartsManager : public QObject
 {
     Q_OBJECT
 public:
-    explicit ChartsManager(GraphWindow *parent = nullptr);
+    explicit ChartsManager(GraphWindow *parent = nullptr, I2CM *i2cm_manager = nullptr);
     ~ChartsManager();
     void setupChart(QChartView *chartView);
     void updateData(qint64 timer);
@@ -24,6 +25,7 @@ public:
     double getZ();
 private:
     GraphWindow *m_mainWindow;
+    I2CM *m_i2cManager;
     QChart *m_chart;
     QLineSeries *m_series_x;
     QLineSeries *m_series_y;
