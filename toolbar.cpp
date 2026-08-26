@@ -20,6 +20,8 @@ QToolBar* ToolBar::createToolBar(){
 
     m_showGraphAction = ptb->addAction("Show Graph", this, &ToolBar::onShowGraphTriggered);
     ptb->addSeparator();
+    m_configureAction = ptb->addAction("⚙ Settings", this, &ToolBar::onConfigureGraphTriggered);
+    ptb->addSeparator();
 
     m_scaleBox = new QComboBox(ptb);
     m_scaleBox->addItem("Baudrate: 100000 byte/s");
@@ -90,4 +92,8 @@ void ToolBar::onConnectActionTriggered()
 void ToolBar::onShowGraphTriggered()
 {
     emit showGraphRequest(); // send a signal to show graph
+}
+void ToolBar::onConfigureGraphTriggered()
+{
+    emit configureGraphRequest();
 }

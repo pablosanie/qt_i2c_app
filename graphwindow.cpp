@@ -7,6 +7,8 @@ GraphWindow::GraphWindow(QWidget *parent, I2CM *i2cm_manager)
     , m_timer(new QTimer(this))
     , m_timeCounter(0)
     , m_address(153)
+    , m_reg(0)
+
     , m_statFlag(false)
     , m_i2cManager(i2cm_manager)
 {
@@ -18,8 +20,8 @@ GraphWindow::GraphWindow(QWidget *parent, I2CM *i2cm_manager)
     qDebug() << "GraphWindow: i2cm_manager =" << i2cm_manager;
     qDebug() << "GraphWindow: m_i2cManager =" << m_i2cManager;
     qDebug() << "GraphWindow: calling setupChart...";
-    m_chartsManager->setupChart(ui->chart);
 
+    m_chartsManager->setupChart(ui->chart);
     qDebug() << "GraphWindow: setupChart finished";
 
     qDebug() << "GraphWindow: connecting timer...";
@@ -40,7 +42,6 @@ void GraphWindow::closeEvent(QCloseEvent *event)
 {
     // stop timer not to work in background
     m_timer->stop();
-    m_statFlag = false;
     // hide, not close
     hide();
 
@@ -55,7 +56,6 @@ void GraphWindow::showEvent(QShowEvent *event)
 
     if (!m_timer->isActive()) {
         m_timer->start(1000);
-        m_statFlag = true;
         qDebug() << "GraphWindow: timer started (window shown)";
     }
 }
@@ -66,7 +66,7 @@ void GraphWindow::onTimer(){ // timer's updating
     if(m_statFlag && m_i2cManager){ // if flag is checked, send cmd to i2c with inputed addr
         QByteArray data;
         data.append(static_cast<char>(m_address));
-        data.append(static_cast<char>(0x00)); // address of X
+        data.append(static_cast<char>(m_reg)); // address of X
         data.append(static_cast<char>(0x00)); // for X
         data.append(static_cast<char>(0x00)); // for Y
         data.append(static_cast<char>(0x00)); // for Z
@@ -77,4 +77,7 @@ void GraphWindow::onTimer(){ // timer's updating
         ui->zlcdNumber->display(m_chartsManager->getZ());
         qDebug() << "onTimer: data sent";
     }
+}
+void GraphWindow::setAxises(quint8 axises){
+    m_chartsManager->setupChart(ui->chart, axises);
 }

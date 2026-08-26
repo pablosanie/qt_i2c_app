@@ -42,10 +42,12 @@ template <> constexpr inline auto ToolBar::qt_create_metaobjectdata<qt_meta_tag_
         "connectRequest",
         "",
         "showGraphRequest",
+        "configureGraphRequest",
         "onConnectActionTriggered",
         "onConnected",
         "onDisconnected",
-        "onShowGraphTriggered"
+        "onShowGraphTriggered",
+        "onConfigureGraphTriggered"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -53,14 +55,18 @@ template <> constexpr inline auto ToolBar::qt_create_metaobjectdata<qt_meta_tag_
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'showGraphRequest'
         QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'configureGraphRequest'
+        QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'onConnectActionTriggered'
-        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onConnected'
         QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onDisconnected'
+        // Slot 'onConnected'
         QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onShowGraphTriggered'
+        // Slot 'onDisconnected'
         QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onShowGraphTriggered'
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onConfigureGraphTriggered'
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -86,10 +92,12 @@ void ToolBar::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         switch (_id) {
         case 0: _t->connectRequest(); break;
         case 1: _t->showGraphRequest(); break;
-        case 2: _t->onConnectActionTriggered(); break;
-        case 3: _t->onConnected(); break;
-        case 4: _t->onDisconnected(); break;
-        case 5: _t->onShowGraphTriggered(); break;
+        case 2: _t->configureGraphRequest(); break;
+        case 3: _t->onConnectActionTriggered(); break;
+        case 4: _t->onConnected(); break;
+        case 5: _t->onDisconnected(); break;
+        case 6: _t->onShowGraphTriggered(); break;
+        case 7: _t->onConfigureGraphTriggered(); break;
         default: ;
         }
     }
@@ -97,6 +105,8 @@ void ToolBar::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, voi
         if (QtMocHelpers::indexOfMethod<void (ToolBar::*)()>(_a, &ToolBar::connectRequest, 0))
             return;
         if (QtMocHelpers::indexOfMethod<void (ToolBar::*)()>(_a, &ToolBar::showGraphRequest, 1))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (ToolBar::*)()>(_a, &ToolBar::configureGraphRequest, 2))
             return;
     }
 }
@@ -120,14 +130,14 @@ int ToolBar::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 6)
+        if (_id < 8)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 6;
+        _id -= 8;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 6)
+        if (_id < 8)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 6;
+        _id -= 8;
     }
     return _id;
 }
@@ -142,5 +152,11 @@ void ToolBar::connectRequest()
 void ToolBar::showGraphRequest()
 {
     QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
+}
+
+// SIGNAL 2
+void ToolBar::configureGraphRequest()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 QT_WARNING_POP

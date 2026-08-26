@@ -80,7 +80,13 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "onCmdSendClicked",
         "onDataSent",
         "data",
-        "onDataRead"
+        "onDataRead",
+        "onConfigureGraphClicked",
+        "onSettingsApplied",
+        "stat",
+        "addr",
+        "reg",
+        "axises"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -120,6 +126,12 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SlotData<void(const QByteArray &)>(17, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::QByteArray, 16 },
         }}),
+        // Slot 'onConfigureGraphClicked'
+        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onSettingsApplied'
+        QtMocHelpers::SlotData<void(bool, quint8, quint8, quint8)>(19, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Bool, 20 }, { QMetaType::UChar, 21 }, { QMetaType::UChar, 22 }, { QMetaType::UChar, 23 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -157,6 +169,8 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 11: _t->onCmdSendClicked(); break;
         case 12: _t->onDataSent((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
         case 13: _t->onDataRead((*reinterpret_cast<std::add_pointer_t<QByteArray>>(_a[1]))); break;
+        case 14: _t->onConfigureGraphClicked(); break;
+        case 15: _t->onSettingsApplied((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[4]))); break;
         default: ;
         }
     }
@@ -191,14 +205,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 14)
+        if (_id < 16)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 14;
+        _id -= 16;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 14)
+        if (_id < 16)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 14;
+        _id -= 16;
     }
     return _id;
 }

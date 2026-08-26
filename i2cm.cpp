@@ -108,6 +108,7 @@ bool I2CM::isConnected() const // checks connection
 void I2CM::sendData(const QByteArray &data)
 {
     if (isConnected()) {
+        qDebug() << "Sending data, current baudrate:" << m_serial->baudRate();
         m_serial->write(data);
     }
 }

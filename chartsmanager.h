@@ -14,7 +14,7 @@ class ChartsManager : public QObject
 public:
     explicit ChartsManager(GraphWindow *parent = nullptr, I2CM *i2cm_manager = nullptr);
     ~ChartsManager();
-    void setupChart(QChartView *chartView);
+    void setupChart(QChartView *chartView, quint8 series_num = 3);
     void updateData(qint64 timer);
     void setX(double x);
     void setY(double y);

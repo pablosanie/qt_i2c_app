@@ -19,17 +19,20 @@ public:
 signals:
     void connectRequest(); // signal for a request to get the connection
     void showGraphRequest();
+    void configureGraphRequest();
 private slots:
     void onConnectActionTriggered();
     void onConnected();
     void onDisconnected();
     void onShowGraphTriggered();
+    void onConfigureGraphTriggered();
 private:
     MainWindow *m_mainWindow;
     QToolBar *m_toolBar;
     QAction *m_connectAction;
     QComboBox *m_scaleBox;
     QAction *m_showGraphAction;
+    QAction *m_configureAction;
     int m_baudRate;
 
 

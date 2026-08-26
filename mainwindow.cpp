@@ -21,11 +21,17 @@ MainWindow::MainWindow(QWidget *parent)
 
     , m_i2cManager(this)
 
+    , m_settingsDialog(nullptr) // not created
+
 {
     ui->setupUi(this);
     qDebug() << "MainWindow: create graphwindow...";
     m_graphWindow = new GraphWindow(this, &m_i2cManager);
     qDebug() << "MainWindow: show graphwindow...";
+
+    m_settingsDialog = new GraphSettingsDialog(this);
+    qDebug() << "MainWindow: settings dialog created";
+
     //m_graphWindow->show();
 
     // Spinboxes
@@ -57,6 +63,8 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::onConnectClicked);
     connect(ui->cmdSendButton, &QPushButton::clicked,
             this, &MainWindow::onCmdSendClicked);
+    connect(m_toolBar, &ToolBar::configureGraphRequest,  //
+            this, &MainWindow::onConfigureGraphClicked);
 
     connect(&m_i2cManager, &I2CM::dataSent,
             this, &MainWindow::onDataSent); // when data is sent, it writes to text browser
@@ -68,6 +76,12 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->refreshButton, &QPushButton::clicked, this, &MainWindow::onRefreshClicked);
     connect(m_toolBar, &ToolBar::showGraphRequest,
             this, &MainWindow::onShowGraphClicked);
+
+    // Settings's connects
+    connect(m_settingsDialog, &GraphSettingsDialog::settingsStatus,
+            this, &MainWindow::onSettingsApplied);
+
+    qDebug() << "MainWindow: all connections established";
 }
 
 
@@ -97,6 +111,35 @@ void MainWindow::onShowGraphClicked()
         qDebug() << "GraphWindow shown";
     }
 }
+void MainWindow::onConfigureGraphClicked()
+{
+    if (m_settingsDialog) {
+        // Показываем диалог
+        m_settingsDialog->show();
+        m_settingsDialog->raise();
+        m_settingsDialog->activateWindow();
+        qDebug() << "Settings dialog opened";
+    }
+}
+void MainWindow::onSettingsApplied(bool stat, quint8 addr, quint8 reg, quint8 axises)
+{
+    qDebug() << "Settings applied:"
+             << "stat=" << stat
+             << "reg=" << reg
+             << "axises=" << axises;
+
+    // applies setting to graph
+    if (m_graphWindow) {
+        // send setting to GraphWindow
+        m_graphWindow->setStatFlag(stat);
+        m_graphWindow->setRegister(reg);
+        m_graphWindow->setAddress(addr);
+        m_graphWindow->setAxises(axises);
+
+        qDebug() << "Settings applied to GraphWindow";
+    }
+}
+
 
 void MainWindow::onConnected(){
     // ui->addressBox->setEnabled(false);

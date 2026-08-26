@@ -18,23 +18,24 @@ ChartsManager::~ChartsManager() {
 
 }
 
-void ChartsManager::setupChart(QChartView *chartView){
+void ChartsManager::setupChart(QChartView *chartView, quint8 series_num){
     qDebug() << "ChartsManager::setupChart start";
     m_series_x = new QLineSeries();
     qDebug() << "m_series_x created";
-
+    if(series_num >= 2){
     m_series_y = new QLineSeries();
     qDebug() << "m_series_y created";
-
+    }
+    if(series_num >=3){
     m_series_z = new QLineSeries();
     qDebug() << "m_series_z created";
-
+    }
     m_chart = new QChart();
     qDebug() << "m_chart created";
 
     m_chart->addSeries(m_series_x);
-    m_chart->addSeries(m_series_y);
-    m_chart->addSeries(m_series_z);
+    if(series_num >= 2)m_chart->addSeries(m_series_y);
+    if(series_num >= 3)m_chart->addSeries(m_series_z);
     qDebug() << "series added to chart";
 
     QValueAxis *axisX = new QValueAxis();
@@ -50,16 +51,16 @@ void ChartsManager::setupChart(QChartView *chartView){
     m_chart->addAxis(axisY, Qt::AlignLeft);
     m_series_x->attachAxis(axisX);
     m_series_x->attachAxis(axisY);
-    m_series_y->attachAxis(axisX);
-    m_series_y->attachAxis(axisY);
-    m_series_z->attachAxis(axisX);
-    m_series_z->attachAxis(axisY);
+    if(series_num >= 2)m_series_y->attachAxis(axisX);
+    if(series_num >= 2)m_series_y->attachAxis(axisY);
+    if(series_num >= 3)m_series_z->attachAxis(axisX);
+    if(series_num >= 3)m_series_z->attachAxis(axisY);
     qDebug() << "axes attached";
 
     // Axises's names
     m_series_x->setName("x");
-    m_series_y->setName("y");
-    m_series_z->setName("z");
+    if(series_num >= 2)m_series_y->setName("y");
+    if(series_num >= 3)m_series_z->setName("z");
 
     // Set chart into QChartView
     qDebug() << "setting chart to view...";

@@ -13,6 +13,7 @@
 #include "chartsmanager.h"
 #include "i2cm.h"
 #include "toolbar.h"
+#include "graphsettingsdialog.h"
 
 
 QT_BEGIN_NAMESPACE
@@ -58,6 +59,7 @@ private:
     ChartsManager *m_chartsManager; // XYZ chart class
     GraphWindow *m_graphWindow;
     I2CM m_i2cManager; // I2C device class
+    GraphSettingsDialog *m_settingsDialog; // graph settings
 
 private slots:
     void onShowGraphClicked();
@@ -71,6 +73,8 @@ private slots:
     void onCmdSendClicked();
     void onDataSent(const QByteArray &data);
     void onDataRead(const QByteArray &data);
+    void onConfigureGraphClicked();
+    void onSettingsApplied(bool stat, quint8 addr, quint8 reg, quint8 axises);
     //void onStatBoxChanged();
 };
 #endif // MAINWINDOW_H

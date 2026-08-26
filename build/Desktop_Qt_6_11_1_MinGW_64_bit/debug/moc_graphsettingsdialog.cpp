@@ -32,83 +32,106 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-struct qt_meta_tag_ZN19graphsettingsdialogE_t {};
+struct qt_meta_tag_ZN19GraphSettingsDialogE_t {};
 } // unnamed namespace
 
-template <> constexpr inline auto graphsettingsdialog::qt_create_metaobjectdata<qt_meta_tag_ZN19graphsettingsdialogE_t>()
+template <> constexpr inline auto GraphSettingsDialog::qt_create_metaobjectdata<qt_meta_tag_ZN19GraphSettingsDialogE_t>()
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "graphsettingsdialog",
-        "onOkClicked",
+        "GraphSettingsDialog",
+        "settingsStatus",
         "",
-        "onCancelClicked"
+        "stat",
+        "addr",
+        "reg",
+        "axises",
+        "onOkClicked",
+        "onCancelClicked",
+        "setDefaultSettings"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Signal 'settingsStatus'
+        QtMocHelpers::SignalData<void(bool, quint8, quint8, quint8)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 3 }, { QMetaType::UChar, 4 }, { QMetaType::UChar, 5 }, { QMetaType::UChar, 6 },
+        }}),
         // Slot 'onOkClicked'
-        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onCancelClicked'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'setDefaultSettings'
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
     QtMocHelpers::UintData qt_enums {
     };
-    return QtMocHelpers::metaObjectData<graphsettingsdialog, qt_meta_tag_ZN19graphsettingsdialogE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+    return QtMocHelpers::metaObjectData<GraphSettingsDialog, qt_meta_tag_ZN19GraphSettingsDialogE_t>(QMC::MetaObjectFlag{}, qt_stringData,
             qt_methods, qt_properties, qt_enums);
 }
-Q_CONSTINIT const QMetaObject graphsettingsdialog::staticMetaObject = { {
-    QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN19graphsettingsdialogE_t>.stringdata,
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN19graphsettingsdialogE_t>.data,
+Q_CONSTINIT const QMetaObject GraphSettingsDialog::staticMetaObject = { {
+    QMetaObject::SuperData::link<QDialog::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN19GraphSettingsDialogE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN19GraphSettingsDialogE_t>.data,
     qt_static_metacall,
     nullptr,
-    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN19graphsettingsdialogE_t>.metaTypes,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN19GraphSettingsDialogE_t>.metaTypes,
     nullptr
 } };
 
-void graphsettingsdialog::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+void GraphSettingsDialog::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    auto *_t = static_cast<graphsettingsdialog *>(_o);
+    auto *_t = static_cast<GraphSettingsDialog *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->onOkClicked(); break;
-        case 1: _t->onCancelClicked(); break;
+        case 0: _t->settingsStatus((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[4]))); break;
+        case 1: _t->onOkClicked(); break;
+        case 2: _t->onCancelClicked(); break;
+        case 3: _t->setDefaultSettings(); break;
         default: ;
         }
     }
-    (void)_a;
+    if (_c == QMetaObject::IndexOfMethod) {
+        if (QtMocHelpers::indexOfMethod<void (GraphSettingsDialog::*)(bool , quint8 , quint8 , quint8 )>(_a, &GraphSettingsDialog::settingsStatus, 0))
+            return;
+    }
 }
 
-const QMetaObject *graphsettingsdialog::metaObject() const
+const QMetaObject *GraphSettingsDialog::metaObject() const
 {
     return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
 }
 
-void *graphsettingsdialog::qt_metacast(const char *_clname)
+void *GraphSettingsDialog::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN19graphsettingsdialogE_t>.strings))
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN19GraphSettingsDialogE_t>.strings))
         return static_cast<void*>(this);
-    return QWidget::qt_metacast(_clname);
+    return QDialog::qt_metacast(_clname);
 }
 
-int graphsettingsdialog::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+int GraphSettingsDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
-    _id = QWidget::qt_metacall(_c, _id, _a);
+    _id = QDialog::qt_metacall(_c, _id, _a);
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 4;
     }
     return _id;
+}
+
+// SIGNAL 0
+void GraphSettingsDialog::settingsStatus(bool _t1, quint8 _t2, quint8 _t3, quint8 _t4)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1, _t2, _t3, _t4);
 }
 QT_WARNING_POP
