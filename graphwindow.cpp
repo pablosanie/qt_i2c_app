@@ -1,17 +1,20 @@
 #include "graphwindow.h"
 #include "ui_graphwindow.h"
 GraphWindow::GraphWindow(QWidget *parent, I2CM *i2cm_manager)
-    : QWidget(parent)
+    : QWidget(parent, Qt::Window)
     , ui(new Ui::GraphWindow)
     , m_chartsManager(new ChartsManager(this, i2cm_manager))
     , m_timer(new QTimer(this))
     , m_timeCounter(0)
     , m_address(153)
-    , m_statFlag(true)
+    , m_statFlag(false)
     , m_i2cManager(i2cm_manager)
 {
     ui->setupUi(this);
     setVisible(false);
+    setWindowTitle("Accelerometer Graph");  // Graph
+    setWindowFlags(Qt::Window | Qt::WindowCloseButtonHint | Qt::WindowMinimizeButtonHint);
+
     qDebug() << "GraphWindow: i2cm_manager =" << i2cm_manager;
     qDebug() << "GraphWindow: m_i2cManager =" << m_i2cManager;
     qDebug() << "GraphWindow: calling setupChart...";
@@ -24,7 +27,7 @@ GraphWindow::GraphWindow(QWidget *parent, I2CM *i2cm_manager)
     qDebug() << "GraphWindow: timer connected";
 
     qDebug() << "GraphWindow: starting timer...";
-    m_timer->start(1000);
+    //m_timer->start(1000);
     qDebug() << "GraphWindow: constructor finished";
 }
 
@@ -33,7 +36,29 @@ GraphWindow::~GraphWindow()
 {
     delete ui;
 }
+void GraphWindow::closeEvent(QCloseEvent *event)
+{
+    // stop timer not to work in background
+    m_timer->stop();
+    m_statFlag = false;
+    // hide, not close
+    hide();
 
+    // accept hiding
+    event->accept();
+
+    qDebug() << "GraphWindow: closed (hidden)";
+}
+void GraphWindow::showEvent(QShowEvent *event)
+{
+    QWidget::showEvent(event);
+
+    if (!m_timer->isActive()) {
+        m_timer->start(1000);
+        m_statFlag = true;
+        qDebug() << "GraphWindow: timer started (window shown)";
+    }
+}
 void GraphWindow::onTimer(){ // timer's updating
     qDebug() << "onTimer called, m_timeCounter =" << m_timeCounter;
     m_timeCounter++;

@@ -8,6 +8,7 @@ CONFIG += c++17
 
 SOURCES += \
     chartsmanager.cpp \
+    graphsettingsdialog.cpp \
     graphwindow.cpp \
     i2cm.cpp \
     inputdialog.cpp \
@@ -18,6 +19,7 @@ SOURCES += \
 
 HEADERS += \
     chartsmanager.h \
+    graphsettingsdialog.h \
     graphwindow.h \
     i2cm.h \
     inputdialog.h \

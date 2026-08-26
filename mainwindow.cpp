@@ -86,9 +86,15 @@ void MainWindow::populatePorts(){ // populating COM ports
 void MainWindow::onShowGraphClicked()
 {
     if (m_graphWindow) {
-        m_graphWindow->show();
+        // if window is hidden, open it
+        if (m_graphWindow->isHidden()) {
+            m_graphWindow->show();
+        }
+
+        // raise to foreground
         m_graphWindow->raise();
         m_graphWindow->activateWindow();
+        qDebug() << "GraphWindow shown";
     }
 }
 

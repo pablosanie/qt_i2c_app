@@ -1,4 +1,5 @@
 release/chartsmanager.o
+release/graphsettingsdialog.o
 release/graphwindow.o
 release/i2cm.o
 release/inputdialog.o
@@ -7,6 +8,7 @@ release/mainwindow.o
 release/serialinterface.o
 release/toolbar.o
 release/moc_chartsmanager.o
+release/moc_graphsettingsdialog.o
 release/moc_graphwindow.o
 release/moc_i2cm.o
 release/moc_inputdialog.o

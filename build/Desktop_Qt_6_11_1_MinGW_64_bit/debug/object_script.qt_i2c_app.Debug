@@ -1,4 +1,5 @@
 debug/chartsmanager.o
+debug/graphsettingsdialog.o
 debug/graphwindow.o
 debug/i2cm.o
 debug/inputdialog.o
@@ -7,6 +8,7 @@ debug/mainwindow.o
 debug/serialinterface.o
 debug/toolbar.o
 debug/moc_chartsmanager.o
+debug/moc_graphsettingsdialog.o
 debug/moc_graphwindow.o
 debug/moc_i2cm.o
 debug/moc_inputdialog.o
