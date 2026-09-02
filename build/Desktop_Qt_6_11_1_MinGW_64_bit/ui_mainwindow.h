@@ -19,7 +19,6 @@
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QSpinBox>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QTextBrowser>
@@ -42,8 +41,6 @@ public:
     QComboBox *portComboBox;
     QPushButton *connectButton;
     QTextBrowser *receivedText;
-    QSpacerItem *verticalSpacer;
-    QTextBrowser *sentText;
     QHBoxLayout *horizontalLayout_4;
     QLabel *label_3;
     QLineEdit *commandObject;
@@ -110,17 +107,6 @@ public:
         receivedText->setSizePolicy(sizePolicy);
 
         verticalLayout_2->addWidget(receivedText);
-
-        verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
-
-        verticalLayout_2->addItem(verticalSpacer);
-
-        sentText = new QTextBrowser(centralwidget);
-        sentText->setObjectName("sentText");
-        sizePolicy.setHeightForWidth(sentText->sizePolicy().hasHeightForWidth());
-        sentText->setSizePolicy(sizePolicy);
-
-        verticalLayout_2->addWidget(sentText);
 
         horizontalLayout_4 = new QHBoxLayout();
         horizontalLayout_4->setObjectName("horizontalLayout_4");

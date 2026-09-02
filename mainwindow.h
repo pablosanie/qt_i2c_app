@@ -46,6 +46,7 @@ signals:
     void statIsTurnedOff(); // stat flag is turned off
     void disconnectClick(); // user clicked to disconnect
     void connectClick(); // user clicked to connect
+    void disconnectPort();
 private:
     // --- UI ---
     Ui::MainWindow *ui;

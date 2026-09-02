@@ -14,13 +14,17 @@ GraphSettingsDialog::GraphSettingsDialog(QWidget *parent)
     setWindowTitle("Graph Settings");
     setModal(false);
 
+    m_addrBox->setDisplayIntegerBase(16);
+    m_addrBox->setPrefix("0x");
     m_addrBox->setMinimum(0);
-    m_addrBox->setMaximum(1000);
-    m_regBox->setMinimum(0);
+    m_addrBox->setMaximum(0x7F);
+    m_addrBox->setValue(0x4C);
     m_quantityOfAxisesBox->setMinimum(1);
     m_quantityOfAxisesBox->setMaximum(3);
     m_quantityOfAxisesBox->setValue(3);
 
+    m_regBox->setDisplayIntegerBase(16);
+    m_regBox->setPrefix("0x");
     // Layouts
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
     mainLayout->addWidget(m_label);
@@ -73,7 +77,7 @@ void GraphSettingsDialog::onCancelClicked()
 void GraphSettingsDialog::setDefaultSettings()
 {
     // typical settings for MMA7660FC
-    m_addrBox->setValue(0x99);
+    m_addrBox->setValue(0x4C);
     m_regBox->setValue(0x00);  // x
     m_quantityOfAxisesBox->setValue(3);
     m_statBox->setChecked(true);

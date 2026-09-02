@@ -52,24 +52,31 @@ void GraphWindow::closeEvent(QCloseEvent *event)
 }
 void GraphWindow::showEvent(QShowEvent *event)
 {
+
     QWidget::showEvent(event);
 
     if (!m_timer->isActive()) {
         m_timer->start(1000);
         qDebug() << "GraphWindow: timer started (window shown)";
     }
+    QString cmd = "AT+I2CSADDR=";
+    QByteArray data = cmd.toUtf8();
+    data += QByteArray::number(m_address, 16);
+    data += "\r\n";
+    m_i2cManager->sendData(data);
 }
 void GraphWindow::onTimer(){ // timer's updating
     qDebug() << "onTimer called, m_timeCounter =" << m_timeCounter;
     m_timeCounter++;
 
     if(m_statFlag && m_i2cManager){ // if flag is checked, send cmd to i2c with inputed addr
-        QByteArray data;
-        data.append(static_cast<char>(m_address));
-        data.append(static_cast<char>(m_reg)); // address of X
-        data.append(static_cast<char>(0x00)); // for X
-        data.append(static_cast<char>(0x00)); // for Y
-        data.append(static_cast<char>(0x00)); // for Z
+        QString cmd = "AT+I2CWR=";
+
+        QByteArray data = cmd.toUtf8();
+        data += QString("3,").toUtf8();
+        data += QString("16,").toUtf8();
+        data += QByteArray::number(m_reg, 16);
+        data += "\r\n";
         m_i2cManager->sendData(data);
         m_chartsManager->updateData(m_timeCounter);
         ui->xlcdNumber->display(m_chartsManager->getX());
@@ -78,6 +85,13 @@ void GraphWindow::onTimer(){ // timer's updating
         qDebug() << "onTimer: data sent";
     }
 }
+void GraphWindow::onDisconnectPort()
+{
+    QCloseEvent event;
+    closeEvent(&event);
+}
+
 void GraphWindow::setAxises(quint8 axises){
+
     m_chartsManager->setupChart(ui->chart, axises);
 }

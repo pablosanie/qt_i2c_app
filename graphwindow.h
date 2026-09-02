@@ -34,6 +34,8 @@ private:
     I2CM *m_i2cManager;
 private slots:
     void onTimer();
+public slots:
+    void onDisconnectPort();
 protected:
     void closeEvent(QCloseEvent *event) override;
     void showEvent(QShowEvent *event) override;

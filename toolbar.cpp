@@ -17,12 +17,6 @@ QToolBar* ToolBar::createToolBar(){
     QToolBar *ptb = new QToolBar("Toolbar");
     m_connectAction = ptb->addAction("Connect", this, &ToolBar::onConnectActionTriggered);
     ptb->addSeparator();
-
-    m_showGraphAction = ptb->addAction("Show Graph", this, &ToolBar::onShowGraphTriggered);
-    ptb->addSeparator();
-    m_configureAction = ptb->addAction("⚙ Settings", this, &ToolBar::onConfigureGraphTriggered);
-    ptb->addSeparator();
-
     m_scaleBox = new QComboBox(ptb);
     m_scaleBox->addItem("Baudrate: 100000 byte/s");
     m_scaleBox->addItem("Baudrate: 200000 byte/s");
@@ -30,6 +24,22 @@ QToolBar* ToolBar::createToolBar(){
     m_scaleBox->addItem("Baudrate: another");
     m_scaleBox->setCurrentIndex(0);
     ptb->addWidget(m_scaleBox);
+
+    QWidget *spacer = new QWidget(ptb);
+    spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    ptb->addWidget(spacer);
+
+    QLabel *graphLabel = new QLabel("MMA7660FC's graph: ", ptb);
+    ptb->addWidget(graphLabel);
+
+    m_configureAction = ptb->addAction("⚙ Settings", this, &ToolBar::onConfigureGraphTriggered);
+    ptb->addSeparator();
+
+    m_showGraphAction = ptb->addAction("Show", this, &ToolBar::onShowGraphTriggered);
+    ptb->addSeparator();
+
+
+
     connect(m_scaleBox, &QComboBox::currentIndexChanged, this, [this](int index){
         switch(index){
         case 0: m_mainWindow->setBaudrate(100000); break;
@@ -91,6 +101,7 @@ void ToolBar::onConnectActionTriggered()
 }
 void ToolBar::onShowGraphTriggered()
 {
+
     emit showGraphRequest(); // send a signal to show graph
 }
 void ToolBar::onConfigureGraphTriggered()

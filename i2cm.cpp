@@ -30,14 +30,11 @@ bool I2CM::openPort(const QString &port, int baudRate)
 
 void I2CM::parseData(const QVector<quint8> &line)
 {
-    if (line.size() < 4) return;
-    if (line[0] != 0xAA) {
-        qDebug() << "parseData: bad status =" << line[0];
+    if (line.size() < 3)
         return;
-    }
-    quint8 x = line[1];
-    quint8 y = line[2];
-    quint8 z = line[3];
+    quint8 x = line[0];
+    quint8 y = line[1];
+    quint8 z = line[2];
 
     qint8 x_signed = 0, y_signed = 0, z_signed = 0;
     bool changed = false;
@@ -110,10 +107,12 @@ void I2CM::sendData(const QByteArray &data)
     if (isConnected()) {
         qDebug() << "Sending data, current baudrate:" << m_serial->baudRate();
         m_serial->write(data);
+        m_serial->flush();
+        emit dataSent(data);
     }
 }
 
-void I2CM::writeRegister(const QByteArray &data)
+void I2CM::writeRegister(const QByteArray &data) // unnecessary in v2.0
 {
     if (data.size() < 2) {
         emit errorOccurred("Data too short");
@@ -145,23 +144,71 @@ void I2CM::writeRegister(const QByteArray &data)
 }
 
 
+// void I2CM::onReadyRead()
+// {
+//     QByteArray data = m_serial->readAll();
+//     m_buffer.append(data);
+
+//     // Login received data
+//     QString hex;
+//     for (int i = 0; i < data.size(); ++i) {
+//         hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
+//     }
+//     qDebug() << "Recv:" << hex;
+//     QByteArray packet = m_buffer;
+//     QVector<quint8> line;
+//     for (int i = 0; i < packet.size(); ++i) {
+//         line.append(static_cast<quint8>(packet[i]));
+//     }
+//     emit dataRead(packet);
+//     parseData(line);
+//     m_buffer.remove(0, packet.size());
+// }
+
 void I2CM::onReadyRead()
 {
-    QByteArray data = m_serial->readAll();
+    QByteArray data = m_serial->readAll(); // get everything has come
     m_buffer.append(data);
 
-    // Login received data
-    QString hex;
-    for (int i = 0; i < data.size(); ++i) {
-        hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
+    // Login received data until buffer hasn't got strings
+    while(true){
+        int end = m_buffer.indexOf('\n');
+        if(end<0) // no '\n' -> -1
+            break;
+
+        /* Take bytes before '\n'.
+         * trimmed() takes off '\r' and spaces on edges */
+        QByteArray line = m_buffer.left(end).trimmed();
+
+        /* Abort this string with '\n' */
+        m_buffer.remove(0, end + 1);
+
+        emit dataRead(line);
+        qDebug() << "Recv: " << line;
+        if(line.startsWith("+I2CREAD:") || line.startsWith("+I2CWR:")){ // isn't ERROR or OK
+
+            // Everything after ':' is data
+            const QByteArray payload = line.mid(line.indexOf(':')+1).trimmed();
+
+            QVector<quint8> bytes;
+
+            // If there is a space, split it
+            for(const QByteArray &tok : payload.split(' ')){
+                if(tok.isEmpty())
+                    continue;
+                bool ok = false;
+                bytes.append(static_cast<quint8>(tok.toUInt(&ok, 16)));
+                if(!ok)
+                    return;
+            }
+            parseData(bytes);
+        }
     }
-    qDebug() << "Recv:" << hex;
-    QByteArray packet = m_buffer;
-    QVector<quint8> line;
-    for (int i = 0; i < packet.size(); ++i) {
-        line.append(static_cast<quint8>(packet[i]));
-    }
-    emit dataRead(packet);
-    parseData(line);
-    m_buffer.remove(0, packet.size());
+
+    // QString str;
+    // str = QString::fromUtf8(data);
+    // qDebug() << "Recv:" << str;
+    // emit dataRead(data);
+    // parseData(data.to);
+    // m_buffer.remove(0, data.size());
 }

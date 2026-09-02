@@ -63,6 +63,9 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::onConnectClicked);
     connect(ui->cmdSendButton, &QPushButton::clicked,
             this, &MainWindow::onCmdSendClicked);
+    connect(ui->commandObject, &QLineEdit::returnPressed,
+            this, &MainWindow::onCmdSendClicked);
+
     connect(m_toolBar, &ToolBar::configureGraphRequest,  //
             this, &MainWindow::onConfigureGraphClicked);
 
@@ -76,6 +79,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->refreshButton, &QPushButton::clicked, this, &MainWindow::onRefreshClicked);
     connect(m_toolBar, &ToolBar::showGraphRequest,
             this, &MainWindow::onShowGraphClicked);
+    connect(this, &MainWindow::disconnectPort,
+            m_graphWindow, &GraphWindow::onDisconnectPort);
 
     // Settings's connects
     connect(m_settingsDialog, &GraphSettingsDialog::settingsStatus,
@@ -100,6 +105,10 @@ void MainWindow::populatePorts(){ // populating COM ports
 void MainWindow::onShowGraphClicked()
 {
     if (m_graphWindow) {
+        if(!m_i2cManager.isConnected()){
+            QMessageBox::warning(this, "Error", "No connected!");
+            return;
+        }
         // if window is hidden, open it
         if (m_graphWindow->isHidden()) {
             m_graphWindow->show();
@@ -152,23 +161,16 @@ void MainWindow::onDisconnected(){
     ui->baudrateBox->setEnabled(true);
     ui->refreshButton->setEnabled(true);
     ui->portComboBox->setEnabled(true);
+    emit disconnectPort();
 }
 
 void MainWindow::onDataSent(const QByteArray &data)
 {
-    QString hex;
-    for (int i = 0; i < data.size(); ++i) {
-        hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
-    }
-    ui->sentText->append("> " + hex);
+    ui->receivedText->append("> " + QString::fromUtf8(data).trimmed());
 }
 void MainWindow::onDataRead(const QByteArray &data)
 {
-    QString hex;
-    for (int i = 0; i < data.size(); ++i) {
-        hex += QString("0x%1 ").arg(static_cast<uint8_t>(data[i]), 2, 16, QChar('0'));
-    }
-    ui->receivedText->append("> " + hex);
+    ui->receivedText->append("< " + QString::fromUtf8(data).trimmed());
 }
 
 QByteArray MainWindow::parseCommandString(const QString &cmd)
@@ -230,20 +232,16 @@ void MainWindow::onCmdSendClicked()
         return;
     }
 
-    QByteArray command = parseCommandString(cmdText);
+    QByteArray command = cmdText.toUtf8();
 
-    if (command.isEmpty()) {
-        QMessageBox::warning(this, "Error",
-                             "Wrong format of cmd!\n"
-                             "Supported formats:\n"
-                             "- 0x01 0x98 0x00 0x01\n"
-                             "- 01 98 00 01\n"
-                             "- 01980001");
-        return;
+    if (!command.endsWith("\r\n")) {
+        if (command.endsWith('\n') || command.endsWith('\r'))
+            command.chop(1);
+        command += "\r\n";
     }
 
     // Send command to I2C
-    m_i2cManager.writeRegister(command);
+    m_i2cManager.sendData(command);
 }
 
 void MainWindow::onBaudrateBoxChanged(int value){
