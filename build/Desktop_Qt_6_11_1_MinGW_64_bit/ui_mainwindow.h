@@ -12,7 +12,6 @@
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QComboBox>
-#include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
@@ -31,7 +30,6 @@ class Ui_MainWindow
 {
 public:
     QWidget *centralwidget;
-    QGridLayout *gridLayout;
     QVBoxLayout *verticalLayout_2;
     QHBoxLayout *horizontalLayout_3;
     QLabel *label_2;
@@ -40,7 +38,19 @@ public:
     QPushButton *refreshButton;
     QComboBox *portComboBox;
     QPushButton *connectButton;
+    QHBoxLayout *horizontalLayout_2;
     QTextBrowser *receivedText;
+    QVBoxLayout *verticalLayout;
+    QPushButton *ATInfoButton;
+    QPushButton *ATHelpButton;
+    QPushButton *ATButton;
+    QPushButton *ATI2COpenButton;
+    QPushButton *ATI2CPullUpButton;
+    QPushButton *ATI2CSAddrButton;
+    QPushButton *ATI2CWriteButton;
+    QPushButton *ATI2CReadButton;
+    QPushButton *ATI2CWRButton;
+    QPushButton *ATI2CCfgButton;
     QHBoxLayout *horizontalLayout_4;
     QLabel *label_3;
     QLineEdit *commandObject;
@@ -55,10 +65,7 @@ public:
         MainWindow->resize(800, 630);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
-        gridLayout = new QGridLayout(centralwidget);
-        gridLayout->setObjectName("gridLayout");
-        verticalLayout_2 = new QVBoxLayout();
-        verticalLayout_2->setSpacing(5);
+        verticalLayout_2 = new QVBoxLayout(centralwidget);
         verticalLayout_2->setObjectName("verticalLayout_2");
         horizontalLayout_3 = new QHBoxLayout();
         horizontalLayout_3->setObjectName("horizontalLayout_3");
@@ -98,6 +105,8 @@ public:
 
         verticalLayout_2->addLayout(horizontalLayout);
 
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
         receivedText = new QTextBrowser(centralwidget);
         receivedText->setObjectName("receivedText");
         QSizePolicy sizePolicy(QSizePolicy::Policy::MinimumExpanding, QSizePolicy::Policy::MinimumExpanding);
@@ -106,7 +115,65 @@ public:
         sizePolicy.setHeightForWidth(receivedText->sizePolicy().hasHeightForWidth());
         receivedText->setSizePolicy(sizePolicy);
 
-        verticalLayout_2->addWidget(receivedText);
+        horizontalLayout_2->addWidget(receivedText);
+
+        verticalLayout = new QVBoxLayout();
+        verticalLayout->setObjectName("verticalLayout");
+        ATInfoButton = new QPushButton(centralwidget);
+        ATInfoButton->setObjectName("ATInfoButton");
+
+        verticalLayout->addWidget(ATInfoButton);
+
+        ATHelpButton = new QPushButton(centralwidget);
+        ATHelpButton->setObjectName("ATHelpButton");
+
+        verticalLayout->addWidget(ATHelpButton);
+
+        ATButton = new QPushButton(centralwidget);
+        ATButton->setObjectName("ATButton");
+
+        verticalLayout->addWidget(ATButton);
+
+        ATI2COpenButton = new QPushButton(centralwidget);
+        ATI2COpenButton->setObjectName("ATI2COpenButton");
+
+        verticalLayout->addWidget(ATI2COpenButton);
+
+        ATI2CPullUpButton = new QPushButton(centralwidget);
+        ATI2CPullUpButton->setObjectName("ATI2CPullUpButton");
+
+        verticalLayout->addWidget(ATI2CPullUpButton);
+
+        ATI2CSAddrButton = new QPushButton(centralwidget);
+        ATI2CSAddrButton->setObjectName("ATI2CSAddrButton");
+
+        verticalLayout->addWidget(ATI2CSAddrButton);
+
+        ATI2CWriteButton = new QPushButton(centralwidget);
+        ATI2CWriteButton->setObjectName("ATI2CWriteButton");
+
+        verticalLayout->addWidget(ATI2CWriteButton);
+
+        ATI2CReadButton = new QPushButton(centralwidget);
+        ATI2CReadButton->setObjectName("ATI2CReadButton");
+
+        verticalLayout->addWidget(ATI2CReadButton);
+
+        ATI2CWRButton = new QPushButton(centralwidget);
+        ATI2CWRButton->setObjectName("ATI2CWRButton");
+
+        verticalLayout->addWidget(ATI2CWRButton);
+
+        ATI2CCfgButton = new QPushButton(centralwidget);
+        ATI2CCfgButton->setObjectName("ATI2CCfgButton");
+
+        verticalLayout->addWidget(ATI2CCfgButton);
+
+
+        horizontalLayout_2->addLayout(verticalLayout);
+
+
+        verticalLayout_2->addLayout(horizontalLayout_2);
 
         horizontalLayout_4 = new QHBoxLayout();
         horizontalLayout_4->setObjectName("horizontalLayout_4");
@@ -129,9 +196,6 @@ public:
 
         verticalLayout_2->addLayout(horizontalLayout_4);
 
-
-        gridLayout->addLayout(verticalLayout_2, 0, 0, 1, 1);
-
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -152,6 +216,16 @@ public:
         label_2->setText(QCoreApplication::translate("MainWindow", "Baudrate", nullptr));
         refreshButton->setText(QCoreApplication::translate("MainWindow", "Refresh", nullptr));
         connectButton->setText(QCoreApplication::translate("MainWindow", "Connect", nullptr));
+        ATInfoButton->setText(QCoreApplication::translate("MainWindow", "AT+INFO", nullptr));
+        ATHelpButton->setText(QCoreApplication::translate("MainWindow", "AT+HELP", nullptr));
+        ATButton->setText(QCoreApplication::translate("MainWindow", "AT", nullptr));
+        ATI2COpenButton->setText(QCoreApplication::translate("MainWindow", "AT+I2COPEN", nullptr));
+        ATI2CPullUpButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CPULLUP", nullptr));
+        ATI2CSAddrButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CSADDR", nullptr));
+        ATI2CWriteButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CWRITE", nullptr));
+        ATI2CReadButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CREAD", nullptr));
+        ATI2CWRButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CWR", nullptr));
+        ATI2CCfgButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CCFG", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "CMD", nullptr));
         cmdSendButton->setText(QCoreApplication::translate("MainWindow", "Send", nullptr));
     } // retranslateUi

@@ -76,6 +76,17 @@ private slots:
     void onDataRead(const QByteArray &data);
     void onConfigureGraphClicked();
     void onSettingsApplied(bool stat, quint8 addr, quint8 reg, quint8 axises);
+
+    void onATButtonClicked();
+    void onATHelpButtonClicked();
+    void onATInfoButtonClicked();
+    void onATI2COpenButtonClicked();
+    void onATI2CPullUpButtonClicked();
+    void onATI2CWriteButtonClicked();
+    void onATI2CSAddrButtonClicked();
+    void onATI2CReadButtonClicked();
+    void onATI2CWRButtonClicked();
+    void onATI2CCFGButtonClicked();
     //void onStatBoxChanged();
 };
 #endif // MAINWINDOW_H

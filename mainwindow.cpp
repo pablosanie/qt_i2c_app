@@ -82,6 +82,18 @@ MainWindow::MainWindow(QWidget *parent)
     connect(this, &MainWindow::disconnectPort,
             m_graphWindow, &GraphWindow::onDisconnectPort);
 
+
+    connect(ui->ATButton, &QPushButton::clicked, this, &MainWindow::onATButtonClicked);
+    connect(ui->ATHelpButton, &QPushButton::clicked, this, &MainWindow::onATHelpButtonClicked);
+    connect(ui->ATInfoButton, &QPushButton::clicked, this, &MainWindow::onATInfoButtonClicked);
+    connect(ui->ATI2COpenButton, &QPushButton::clicked, this, &MainWindow::onATI2COpenButtonClicked);
+    connect(ui->ATI2CPullUpButton, &QPushButton::clicked, this, &MainWindow::onATI2CPullUpButtonClicked);
+    connect(ui->ATI2CWriteButton, &QPushButton::clicked, this, &MainWindow::onATI2CWriteButtonClicked);
+    connect(ui->ATI2CSAddrButton, &QPushButton::clicked, this, &MainWindow::onATI2CSAddrButtonClicked);
+    connect(ui->ATI2CReadButton, &QPushButton::clicked, this, &MainWindow::onATI2CReadButtonClicked);
+    connect(ui->ATI2CWRButton, &QPushButton::clicked, this, &MainWindow::onATI2CWRButtonClicked);
+    connect(ui->ATI2CCfgButton, &QPushButton::clicked, this, &MainWindow::onATI2CCFGButtonClicked);
+
     // Settings's connects
     connect(m_settingsDialog, &GraphSettingsDialog::settingsStatus,
             this, &MainWindow::onSettingsApplied);
@@ -102,76 +114,7 @@ void MainWindow::populatePorts(){ // populating COM ports
     }
 }
 
-void MainWindow::onShowGraphClicked()
-{
-    if (m_graphWindow) {
-        if(!m_i2cManager.isConnected()){
-            QMessageBox::warning(this, "Error", "No connected!");
-            return;
-        }
-        // if window is hidden, open it
-        if (m_graphWindow->isHidden()) {
-            m_graphWindow->show();
-        }
 
-        // raise to foreground
-        m_graphWindow->raise();
-        m_graphWindow->activateWindow();
-        qDebug() << "GraphWindow shown";
-    }
-}
-void MainWindow::onConfigureGraphClicked()
-{
-    if (m_settingsDialog) {
-        // Показываем диалог
-        m_settingsDialog->show();
-        m_settingsDialog->raise();
-        m_settingsDialog->activateWindow();
-        qDebug() << "Settings dialog opened";
-    }
-}
-void MainWindow::onSettingsApplied(bool stat, quint8 addr, quint8 reg, quint8 axises)
-{
-    qDebug() << "Settings applied:"
-             << "stat=" << stat
-             << "reg=" << reg
-             << "axises=" << axises;
-
-    // applies setting to graph
-    if (m_graphWindow) {
-        // send setting to GraphWindow
-        m_graphWindow->setStatFlag(stat);
-        m_graphWindow->setRegister(reg);
-        m_graphWindow->setAddress(addr);
-        m_graphWindow->setAxises(axises);
-
-        qDebug() << "Settings applied to GraphWindow";
-    }
-}
-
-
-void MainWindow::onConnected(){
-    // ui->addressBox->setEnabled(false);
-    ui->baudrateBox->setEnabled(false);
-    ui->refreshButton->setEnabled(false);
-    ui->portComboBox->setEnabled(false);
-}
-void MainWindow::onDisconnected(){
-    // ui->addressBox->setEnabled(true);
-    ui->baudrateBox->setEnabled(true);
-    ui->refreshButton->setEnabled(true);
-    ui->portComboBox->setEnabled(true);
-    emit disconnectPort();
-}
-
-void MainWindow::onDataSent(const QByteArray &data)
-{
-    ui->receivedText->append("> " + QString::fromUtf8(data).trimmed());
-}
-void MainWindow::onDataRead(const QByteArray &data)
-{
-    ui->receivedText->append("< " + QString::fromUtf8(data).trimmed());
-}
 
 QByteArray MainWindow::parseCommandString(const QString &cmd)
 {
@@ -257,6 +200,7 @@ void MainWindow::onAddressBoxChanged(int value){
     m_address = value;
 }
 
+
 void MainWindow::onConnectClicked(){
     if(m_i2cManager.isConnected()){
         m_i2cManager.disconnect();
@@ -299,6 +243,218 @@ void MainWindow::onRefreshClicked(){
 //         emit statIsTurnedOff();
 //     }
 // }
+
+void MainWindow::onShowGraphClicked()
+{
+    if (m_graphWindow) {
+        if(!m_i2cManager.isConnected()){
+            QMessageBox::warning(this, "Error", "No connected!");
+            return;
+        }
+        // if window is hidden, open it
+        if (m_graphWindow->isHidden()) {
+            m_graphWindow->show();
+        }
+
+        // raise to foreground
+        m_graphWindow->raise();
+        m_graphWindow->activateWindow();
+        qDebug() << "GraphWindow shown";
+    }
+}
+void MainWindow::onConfigureGraphClicked()
+{
+    if (m_settingsDialog) {
+        // Показываем диалог
+        m_settingsDialog->show();
+        m_settingsDialog->raise();
+        m_settingsDialog->activateWindow();
+        qDebug() << "Settings dialog opened";
+    }
+}
+void MainWindow::onSettingsApplied(bool stat, quint8 addr, quint8 reg, quint8 axises)
+{
+    qDebug() << "Settings applied:"
+             << "stat=" << stat
+             << "reg=" << reg
+             << "axises=" << axises;
+
+    // applies setting to graph
+    if (m_graphWindow) {
+        // send setting to GraphWindow
+        m_graphWindow->setStatFlag(stat);
+        m_graphWindow->setRegister(reg);
+        m_graphWindow->setAddress(addr);
+        m_graphWindow->setAxises(axises);
+
+        qDebug() << "Settings applied to GraphWindow";
+    }
+}
+
+
+void MainWindow::onConnected(){
+    // ui->addressBox->setEnabled(false);
+    ui->baudrateBox->setEnabled(false);
+    ui->refreshButton->setEnabled(false);
+    ui->portComboBox->setEnabled(false);
+}
+void MainWindow::onDisconnected(){
+    // ui->addressBox->setEnabled(true);
+    ui->baudrateBox->setEnabled(true);
+    ui->refreshButton->setEnabled(true);
+    ui->portComboBox->setEnabled(true);
+    emit disconnectPort();
+}
+
+void MainWindow::onDataSent(const QByteArray &data)
+{
+    ui->receivedText->append("> " + QString::fromUtf8(data).trimmed());
+}
+void MainWindow::onDataRead(const QByteArray &data)
+{
+    ui->receivedText->append("< " + QString::fromUtf8(data).trimmed());
+}
+
+
+
+void MainWindow::onATButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    m_i2cManager.sendData(QString("AT\r\n").toUtf8());
+}
+void MainWindow::onATHelpButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    m_i2cManager.sendData(QString("AT+HELP\r\n").toUtf8());
+}
+void MainWindow::onATInfoButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    m_i2cManager.sendData(QString("AT+INFO\r\n").toUtf8());
+}
+void MainWindow::onATI2COpenButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    m_i2cManager.sendData(QString("AT+I2COPEN\r\n").toUtf8());
+}
+void MainWindow::onATI2CPullUpButtonClicked(){
+    bool ok = false;
+    QString params = QInputDialog::getText(
+        this,
+        "AT+I2CPULLUP",
+        "Input '?' to check pull up\n'=1' to enable\n'=0' to disable:",
+        QLineEdit::Normal,
+        "",
+        &ok
+        );
+    if (ok && !params.trimmed().isEmpty()) {
+        QByteArray cmd = ("AT+I2CPULLUP" + params + "\r\n").toUtf8();
+        m_i2cManager.sendData(cmd);
+    }
+}
+void MainWindow::onATI2CWriteButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    bool ok = false;
+    QString params = QInputDialog::getText(
+        this,
+        "AT+I2CWRITE",
+        "Write data into some register (and next registers)\nInput '=<FORMAT>,<REG> <DATA>'\nFormat could be 16 or 10\nEnter params (e.g. 16,2 12 34):",
+        QLineEdit::Normal,
+        "",
+        &ok
+        );
+    if (ok && !params.trimmed().isEmpty()) {
+        QByteArray cmd = ("AT+I2CWRITE" + params + "\r\n").toUtf8();
+        m_i2cManager.sendData(cmd);
+    }
+}
+void MainWindow::onATI2CSAddrButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    bool ok = false;
+    QString params = QInputDialog::getText(
+        this,
+        "AT+I2CSADDR",
+        "Slave address\nInput '=' and address to set it\nor '?' to get to know address:",
+        QLineEdit::Normal,
+        "",
+        &ok
+        );
+    if (ok && !params.trimmed().isEmpty()) {
+        QByteArray cmd = ("AT+I2CSADDR" + params + "\r\n").toUtf8();
+        m_i2cManager.sendData(cmd);
+    }
+}
+void MainWindow::onATI2CReadButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    bool ok = false;
+    QString params = QInputDialog::getText(
+        this,
+        "AT+I2CREAD",
+        "Read data from 0 register (and next registers)\nInput '=<LEN>,<FORMAT> '\nFormat could be 16 or 10\nEnter params (e.g. 5,16):",
+        QLineEdit::Normal,
+        "",
+        &ok
+        );
+    if (ok && !params.trimmed().isEmpty()) {
+        QByteArray cmd = ("AT+I2CREAD" + params + "\r\n").toUtf8();
+        m_i2cManager.sendData(cmd);
+    }
+}
+void MainWindow::onATI2CWRButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    bool ok = false;
+    QString params = QInputDialog::getText(
+        this,
+        "AT+I2CWR",
+        "Read data from specific register (and next registers)\nInput '=<LEN>,<FORMAT>,<REG> '\nFormat could be 16 or 10\nEnter params (e.g. 5,16,7):",
+        QLineEdit::Normal,
+        "",
+        &ok
+        );
+    if (ok && !params.trimmed().isEmpty()) {
+        QByteArray cmd = ("AT+I2CWR" + params + "\r\n").toUtf8();
+        m_i2cManager.sendData(cmd);
+    }
+}
+void MainWindow::onATI2CCFGButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    bool ok = false;
+    QString params = QInputDialog::getText(
+        this,
+        "AT+I2CCFG",
+        "Set mode of speed of I2C and frequency\nInput '=<MODE>,<FREQ>'\nMODE: 0 is 100kHz max\n      1 is 400kHz max\n      2 is 1 MHz max\n      3 is 3.4MHz max\nFREQ is decimal between 1 and 3400000:",
+        QLineEdit::Normal,
+        "",
+        &ok
+        );
+    if (ok && !params.trimmed().isEmpty()) {
+        QByteArray cmd = ("AT+I2CCFG" + params + "\r\n").toUtf8();
+        m_i2cManager.sendData(cmd);
+    }
+}
 
 /* --- Getters --- */
 int MainWindow::getBaudrate(){
