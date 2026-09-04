@@ -44,6 +44,7 @@ public:
     QPushButton *ATInfoButton;
     QPushButton *ATHelpButton;
     QPushButton *ATButton;
+    QPushButton *ATScanButton;
     QPushButton *ATI2COpenButton;
     QPushButton *ATI2CPullUpButton;
     QPushButton *ATI2CSAddrButton;
@@ -134,6 +135,11 @@ public:
 
         verticalLayout->addWidget(ATButton);
 
+        ATScanButton = new QPushButton(centralwidget);
+        ATScanButton->setObjectName("ATScanButton");
+
+        verticalLayout->addWidget(ATScanButton);
+
         ATI2COpenButton = new QPushButton(centralwidget);
         ATI2COpenButton->setObjectName("ATI2COpenButton");
 
@@ -219,6 +225,7 @@ public:
         ATInfoButton->setText(QCoreApplication::translate("MainWindow", "AT+INFO", nullptr));
         ATHelpButton->setText(QCoreApplication::translate("MainWindow", "AT+HELP", nullptr));
         ATButton->setText(QCoreApplication::translate("MainWindow", "AT", nullptr));
+        ATScanButton->setText(QCoreApplication::translate("MainWindow", "AT+SCAN", nullptr));
         ATI2COpenButton->setText(QCoreApplication::translate("MainWindow", "AT+I2COPEN", nullptr));
         ATI2CPullUpButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CPULLUP", nullptr));
         ATI2CSAddrButton->setText(QCoreApplication::translate("MainWindow", "AT+I2CSADDR", nullptr));

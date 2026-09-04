@@ -89,6 +89,7 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "reg",
         "axises",
         "onATButtonClicked",
+        "onATScanButtonClicked",
         "onATHelpButtonClicked",
         "onATInfoButtonClicked",
         "onATI2COpenButtonClicked",
@@ -147,24 +148,26 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         }}),
         // Slot 'onATButtonClicked'
         QtMocHelpers::SlotData<void()>(25, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATHelpButtonClicked'
+        // Slot 'onATScanButtonClicked'
         QtMocHelpers::SlotData<void()>(26, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATInfoButtonClicked'
+        // Slot 'onATHelpButtonClicked'
         QtMocHelpers::SlotData<void()>(27, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2COpenButtonClicked'
+        // Slot 'onATInfoButtonClicked'
         QtMocHelpers::SlotData<void()>(28, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2CPullUpButtonClicked'
+        // Slot 'onATI2COpenButtonClicked'
         QtMocHelpers::SlotData<void()>(29, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2CWriteButtonClicked'
+        // Slot 'onATI2CPullUpButtonClicked'
         QtMocHelpers::SlotData<void()>(30, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2CSAddrButtonClicked'
+        // Slot 'onATI2CWriteButtonClicked'
         QtMocHelpers::SlotData<void()>(31, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2CReadButtonClicked'
+        // Slot 'onATI2CSAddrButtonClicked'
         QtMocHelpers::SlotData<void()>(32, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2CWRButtonClicked'
+        // Slot 'onATI2CReadButtonClicked'
         QtMocHelpers::SlotData<void()>(33, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onATI2CCFGButtonClicked'
+        // Slot 'onATI2CWRButtonClicked'
         QtMocHelpers::SlotData<void()>(34, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onATI2CCFGButtonClicked'
+        QtMocHelpers::SlotData<void()>(35, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -206,15 +209,16 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 15: _t->onConfigureGraphClicked(); break;
         case 16: _t->onSettingsApplied((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<quint8>>(_a[4]))); break;
         case 17: _t->onATButtonClicked(); break;
-        case 18: _t->onATHelpButtonClicked(); break;
-        case 19: _t->onATInfoButtonClicked(); break;
-        case 20: _t->onATI2COpenButtonClicked(); break;
-        case 21: _t->onATI2CPullUpButtonClicked(); break;
-        case 22: _t->onATI2CWriteButtonClicked(); break;
-        case 23: _t->onATI2CSAddrButtonClicked(); break;
-        case 24: _t->onATI2CReadButtonClicked(); break;
-        case 25: _t->onATI2CWRButtonClicked(); break;
-        case 26: _t->onATI2CCFGButtonClicked(); break;
+        case 18: _t->onATScanButtonClicked(); break;
+        case 19: _t->onATHelpButtonClicked(); break;
+        case 20: _t->onATInfoButtonClicked(); break;
+        case 21: _t->onATI2COpenButtonClicked(); break;
+        case 22: _t->onATI2CPullUpButtonClicked(); break;
+        case 23: _t->onATI2CWriteButtonClicked(); break;
+        case 24: _t->onATI2CSAddrButtonClicked(); break;
+        case 25: _t->onATI2CReadButtonClicked(); break;
+        case 26: _t->onATI2CWRButtonClicked(); break;
+        case 27: _t->onATI2CCFGButtonClicked(); break;
         default: ;
         }
     }
@@ -251,14 +255,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 27)
+        if (_id < 28)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 27;
+        _id -= 28;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 27)
+        if (_id < 28)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 27;
+        _id -= 28;
     }
     return _id;
 }

@@ -35,6 +35,13 @@
      <item>
       <widget class="QLCDNumber" name="zlcdNumber"/>
      </item>
+     <item>
+      <widget class="QPushButton" name="TurnOnButton">
+       <property name="text">
+        <string>Turn on MMA7660FC</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
   </layout>

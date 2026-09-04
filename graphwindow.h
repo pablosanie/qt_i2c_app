@@ -34,6 +34,7 @@ private:
     I2CM *m_i2cManager;
 private slots:
     void onTimer();
+    void onTurnOnButtonClicked();
 public slots:
     void onDisconnectPort();
 protected:

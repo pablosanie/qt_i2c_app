@@ -84,6 +84,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     connect(ui->ATButton, &QPushButton::clicked, this, &MainWindow::onATButtonClicked);
+    connect(ui->ATScanButton, &QPushButton::clicked, this, &MainWindow::onATScanButtonClicked);
     connect(ui->ATHelpButton, &QPushButton::clicked, this, &MainWindow::onATHelpButtonClicked);
     connect(ui->ATInfoButton, &QPushButton::clicked, this, &MainWindow::onATInfoButtonClicked);
     connect(ui->ATI2COpenButton, &QPushButton::clicked, this, &MainWindow::onATI2COpenButtonClicked);
@@ -107,10 +108,32 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::populatePorts(){ // populating COM ports
+void MainWindow::populatePorts()
+{
     ui->portComboBox->clear();
-    for(const QSerialPortInfo &info : QSerialPortInfo::availablePorts()){
-        ui->portComboBox->addItem(info.portName());
+    QString i2cPort;
+    for (const QSerialPortInfo &info : QSerialPortInfo::availablePorts()) {
+        QString label = info.portName();
+        // channel
+        if (info.vendorIdentifier() == 0x0403
+            && info.productIdentifier() == 0x603A) {
+            const QString sn = info.serialNumber();
+            if (sn.endsWith("A")) label += " (UART0)";
+            else if (sn.endsWith("B")) label += " (UART1)";
+            else if (sn.endsWith("C")) label += " (UART2)";
+            else if (sn.endsWith("D")) {
+                label += " (I2C/UART3/SPI)";
+                i2cPort = info.portName(); // для выбора храни чистый COM!
+            }
+        }
+        // в combo: текст красивый, data = реальный COM
+        ui->portComboBox->addItem(label, info.portName());
+    }
+    if (!i2cPort.isEmpty()) {
+        // выбрать по data, не по тексту
+        const int idx = ui->portComboBox->findData(i2cPort);
+        if (idx >= 0)
+            ui->portComboBox->setCurrentIndex(idx);
     }
 }
 
@@ -213,7 +236,7 @@ void MainWindow::onConnectClicked(){
         return;
 
     }
-    QString port = ui->portComboBox->currentText();
+    QString port = ui->portComboBox->currentData().toString();
     if (m_i2cManager.openPort(port, m_baudRate))
     {
         ui->connectButton->setText("Disconnect");
@@ -323,6 +346,13 @@ void MainWindow::onATButtonClicked(){
         return;
     }
     m_i2cManager.sendData(QString("AT\r\n").toUtf8());
+}
+void MainWindow::onATScanButtonClicked(){
+    if(!m_i2cManager.isConnected()){
+        QMessageBox::warning(this, "Error", "No connected!");
+        return;
+    }
+    m_i2cManager.sendData(QString("AT+SCAN\r\n").toUtf8());
 }
 void MainWindow::onATHelpButtonClicked(){
     if(!m_i2cManager.isConnected()){

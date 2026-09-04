@@ -66,14 +66,17 @@ template <> constexpr inline auto GraphWindow::qt_create_metaobjectdata<qt_meta_
         "GraphWindow",
         "onTimer",
         "",
+        "onTurnOnButtonClicked",
         "onDisconnectPort"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Slot 'onTimer'
         QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onTurnOnButtonClicked'
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onDisconnectPort'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -98,7 +101,8 @@ void GraphWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->onTimer(); break;
-        case 1: _t->onDisconnectPort(); break;
+        case 1: _t->onTurnOnButtonClicked(); break;
+        case 2: _t->onDisconnectPort(); break;
         default: ;
         }
     }
@@ -124,14 +128,14 @@ int GraphWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 3)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 3;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 3)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 3;
     }
     return _id;
 }

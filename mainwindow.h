@@ -78,6 +78,7 @@ private slots:
     void onSettingsApplied(bool stat, quint8 addr, quint8 reg, quint8 axises);
 
     void onATButtonClicked();
+    void onATScanButtonClicked();
     void onATHelpButtonClicked();
     void onATInfoButtonClicked();
     void onATI2COpenButtonClicked();

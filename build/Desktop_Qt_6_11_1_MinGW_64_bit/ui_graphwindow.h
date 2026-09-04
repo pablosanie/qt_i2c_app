@@ -14,6 +14,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLCDNumber>
+#include <QtWidgets/QPushButton>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
@@ -28,6 +29,7 @@ public:
     QLCDNumber *xlcdNumber;
     QLCDNumber *ylcdNumber;
     QLCDNumber *zlcdNumber;
+    QPushButton *TurnOnButton;
 
     void setupUi(QWidget *GraphWindow)
     {
@@ -63,6 +65,11 @@ public:
 
         horizontalLayout_5->addWidget(zlcdNumber);
 
+        TurnOnButton = new QPushButton(GraphWindow);
+        TurnOnButton->setObjectName("TurnOnButton");
+
+        horizontalLayout_5->addWidget(TurnOnButton);
+
 
         verticalLayout->addLayout(horizontalLayout_5);
 
@@ -75,6 +82,7 @@ public:
     void retranslateUi(QWidget *GraphWindow)
     {
         GraphWindow->setWindowTitle(QCoreApplication::translate("GraphWindow", "Form", nullptr));
+        TurnOnButton->setText(QCoreApplication::translate("GraphWindow", "Turn on MMA7660FC", nullptr));
     } // retranslateUi
 
 };

@@ -96,6 +96,13 @@
          </widget>
         </item>
         <item>
+         <widget class="QPushButton" name="ATScanButton">
+          <property name="text">
+           <string>AT+SCAN</string>
+          </property>
+         </widget>
+        </item>
+        <item>
          <widget class="QPushButton" name="ATI2COpenButton">
           <property name="text">
            <string>AT+I2COPEN</string>

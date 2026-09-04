@@ -31,6 +31,8 @@ GraphWindow::GraphWindow(QWidget *parent, I2CM *i2cm_manager)
     qDebug() << "GraphWindow: starting timer...";
     //m_timer->start(1000);
     qDebug() << "GraphWindow: constructor finished";
+
+    connect(ui->TurnOnButton, &QPushButton::clicked, this, &GraphWindow::onTurnOnButtonClicked);
 }
 
 
@@ -64,6 +66,12 @@ void GraphWindow::showEvent(QShowEvent *event)
     data += QByteArray::number(m_address, 16);
     data += "\r\n";
     m_i2cManager->sendData(data);
+    // cmd = "AT+I2CWRITE=16";
+    // data = cmd.toUtf8();
+    // data += ",";
+    // data += QByteArray::number(7, 16);
+    // data += " 1\r\n";
+    // m_i2cManager->sendData(data);
 }
 void GraphWindow::onTimer(){ // timer's updating
     qDebug() << "onTimer called, m_timeCounter =" << m_timeCounter;
@@ -90,6 +98,15 @@ void GraphWindow::onDisconnectPort()
     QCloseEvent event;
     closeEvent(&event);
 }
+void GraphWindow::onTurnOnButtonClicked(){
+    QString cmd = "AT+I2CWRITE=16";
+    QByteArray data = cmd.toUtf8();
+    data += ",";
+    data += QByteArray::number(7, 16);
+    data += " 1\r\n";
+    m_i2cManager->sendData(data);
+}
+
 
 void GraphWindow::setAxises(quint8 axises){
 
