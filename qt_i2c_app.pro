@@ -8,6 +8,7 @@ CONFIG += c++17
 
 SOURCES += \
     chartsmanager.cpp \
+    ftdiusbport.cpp \
     graphsettingsdialog.cpp \
     graphwindow.cpp \
     i2cm.cpp \
@@ -19,6 +20,7 @@ SOURCES += \
 
 HEADERS += \
     chartsmanager.h \
+    ftdiusbport.h \
     graphsettingsdialog.h \
     graphwindow.h \
     i2cm.h \
@@ -26,6 +28,8 @@ HEADERS += \
     mainwindow.h \
     serialinterface.h \
     toolbar.h
+
+unix: LIBS += -ldl
 
 FORMS += \
     graphwindow.ui \

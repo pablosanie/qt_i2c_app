@@ -1,7 +1,12 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "graphwindow.h"
+#include "ftdiusbport.h"
 #include <QRegularExpression>
+#include <QElapsedTimer>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -108,57 +113,217 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+static constexpr quint16 FTDI_VID  = 0x0403;
+static constexpr quint16 FT930_PID = 0x603A;
+
+/* Index of the FTDI interface behind a port, or -1 when it can't be told.
+ * Windows puts a letter per interface at the end of the serial number,
+ * Linux keeps the serial number identical for every channel and exposes
+ * the interface number in sysfs instead. */
+static int ftdiChannelIndex(const QSerialPortInfo &info)
+{
+#ifdef Q_OS_WIN
+    const QString sn = info.serialNumber();
+    if (sn.isEmpty())
+        return -1;
+    const QChar suffix = sn.back().toUpper();
+    if (suffix < QLatin1Char('A') || suffix > QLatin1Char('H'))
+        return -1;
+    return suffix.unicode() - 'A';
+#else
+    // resolved first: the sysfs entry is a symlink, so cdUp on the raw path leads astray
+    const QString device = QFileInfo(QStringLiteral("/sys/class/tty/%1/device")
+                                         .arg(info.portName())).canonicalFilePath();
+    if (device.isEmpty())
+        return -1;
+
+    QDir dir(device);
+    // the tty node hangs under its USB interface, sometimes a level deeper
+    for (int up = 0; up < 3; ++up) {
+        QFile num(dir.absoluteFilePath(QStringLiteral("bInterfaceNumber")));
+        if (num.open(QIODevice::ReadOnly)) {
+            bool ok = false;
+            const int channel = num.readAll().trimmed().toInt(&ok, 16);
+            if (ok)
+                return channel;
+        }
+        if (!dir.cdUp())
+            break;
+    }
+    return -1;
+#endif
+}
+
+/* Ports carrying no USB ids are worth probing as well, because sysfs may be
+ * unreadable. The legacy 16550 nodes ttyS0..ttyS31 exist on every Linux box
+ * with nothing behind them though, and opening those only yields I/O errors. */
+static bool looksLikeUsbSerial(const QSerialPortInfo &info)
+{
+#ifdef Q_OS_LINUX
+    const QString device = QFileInfo(QStringLiteral("/sys/class/tty/%1/device")
+                                         .arg(info.portName())).canonicalFilePath();
+    return device.contains(QStringLiteral("/usb"));
+#else
+    Q_UNUSED(info)
+    return true;
+#endif
+}
+
+#ifdef Q_OS_LINUX
+/* Whether the bridge is plugged in at all, told apart from whether the
+ * kernel gave it a usable tty. */
+static bool ft930OnUsbBus()
+{
+    const QDir bus(QStringLiteral("/sys/bus/usb/devices"));
+    for (const QString &entry : bus.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        QFile vid(bus.filePath(entry + QStringLiteral("/idVendor")));
+        QFile pid(bus.filePath(entry + QStringLiteral("/idProduct")));
+        if (!vid.open(QIODevice::ReadOnly) || !pid.open(QIODevice::ReadOnly))
+            continue;
+        if (vid.readAll().trimmed().toLower() == "0403"
+            && pid.readAll().trimmed().toLower() == "603a")
+            return true;
+    }
+    return false;
+}
+#endif
+
 /* Cheching is this port a AT I2C */
 static bool isAtI2CPort(const QString &portName, int baud){
     QSerialPort sp;
     sp.setPortName(portName);
+    if(!sp.open(QIODevice::ReadWrite)){
+        qDebug() << "MainWindow: cannot probe" << portName << sp.errorString();
+        return false;
+    }
+    /* applied on the open handle: a custom baud rate set beforehand
+     * is silently dropped by the Linux driver */
     sp.setBaudRate(baud);
     sp.setDataBits(QSerialPort::Data8);
     sp.setParity(QSerialPort::NoParity);
     sp.setStopBits(QSerialPort::OneStop);
-    if(!sp.open(QIODevice::ReadWrite))return false;
+    sp.setFlowControl(QSerialPort::NoFlowControl);
+    sp.setDataTerminalReady(true);
+    sp.setRequestToSend(false);
+    sp.clear();
+
     sp.write("AT\r\n");
-    sp.flush();
-    if(!sp.waitForReadyRead(300)){
+    if(!sp.waitForBytesWritten(200)){
         sp.close();
         return false;
     }
-    const QByteArray ans = sp.readAll();
+
+    /* the answer arrives in chunks, so keep collecting until OK shows up */
+    QByteArray ans;
+    QElapsedTimer elapsed;
+    elapsed.start();
+    while(elapsed.elapsed() < 800){
+        if(sp.waitForReadyRead(100))
+            ans += sp.readAll();
+        if(ans.contains("OK")){
+            sp.close();
+            qDebug() << "MainWindow: there is I2C on" << portName;
+            return true;
+        }
+        if(ans.contains("ERROR"))
+            break;
+    }
     sp.close();
-    return ans.contains("OK");
+    qDebug() << "MainWindow: couldn't find i2c on" << portName << "answer:" << ans;
+    return false;
 }
 
 void MainWindow::populatePorts()
 {
+    const QString previous = ui->portComboBox->currentData().toString();
+    /* probing opens the port, which would kick out a running session */
+    const bool mayProbe = !m_i2cManager.isConnected();
+
     ui->portComboBox->clear();
     QString i2cPort;
+    QList<QString> probeCandidates;
+    bool sawFt930Port = false;
+
     for (const QSerialPortInfo &info : QSerialPortInfo::availablePorts()) {
+#ifdef Q_OS_LINUX
+        /* 16550 leftovers: no USB device behind them */
+        if (!looksLikeUsbSerial(info)
+            && !(info.hasVendorIdentifier() && info.hasProductIdentifier()))
+            continue;
+#endif
         QString label = info.portName();
-        // channel
-        if (info.vendorIdentifier() == 0x0403
-            && info.productIdentifier() == 0x603A) {
-            const QString sn = info.serialNumber();
-            if (sn.endsWith("A")) label += " (UART0)";
-            else if (sn.endsWith("B")) label += " (UART1)";
-            else if (sn.endsWith("C")) label += " (UART2)";
-            else if (sn.endsWith("D")) {
+        const bool isFt930 = info.hasVendorIdentifier() && info.hasProductIdentifier()
+                             && info.vendorIdentifier() == FTDI_VID
+                             && info.productIdentifier() == FT930_PID;
+        sawFt930Port = sawFt930Port || isFt930;
+
+        if (isFt930) {
+            switch (ftdiChannelIndex(info)) {
+            case 0: label += " (UART0)"; break;
+            case 1: label += " (UART1)"; break;
+            case 2: label += " (UART2)"; break;
+            case 3:
                 label += " (I2C/UART3/SPI)";
                 i2cPort = info.portName(); // save COM to change
+                break;
+            default:
+                probeCandidates.append(info.portName());
+                break;
             }
-            else if (isAtI2CPort(info.portName(), m_baudRate)) {
-                label += " (I2C)";
-                i2cPort = info.portName();
-            }
+        } else if (!info.hasVendorIdentifier() && looksLikeUsbSerial(info)) {
+            probeCandidates.append(info.portName());
         }
+
         // in combo: undestandable text, data = real COM
         ui->portComboBox->addItem(label, info.portName());
     }
-    if (!i2cPort.isEmpty()) {
-        // select by data, nope by text
-        const int idx = ui->portComboBox->findData(i2cPort);
-        if (idx >= 0)
-            ui->portComboBox->setCurrentIndex(idx);
+
+    if (i2cPort.isEmpty() && mayProbe) {
+        for (const QString &candidate : probeCandidates) {
+            if (!isAtI2CPort(candidate, m_baudRate))
+                continue;
+            const int idx = ui->portComboBox->findData(candidate);
+            if (idx >= 0)
+                ui->portComboBox->setItemText(idx, candidate + " (I2C)");
+            i2cPort = candidate;
+            break;
+        }
     }
+
+    // select by data, nope by text
+    const int idx = ui->portComboBox->findData(i2cPort.isEmpty() ? previous : i2cPort);
+    if (idx >= 0)
+        ui->portComboBox->setCurrentIndex(idx);
+
+#ifdef Q_OS_LINUX
+    if (!sawFt930Port) {
+        const auto channels = FtdiUsbPort::listFt930Channels();
+        for (const auto &ch : channels) {
+            QString label = QStringLiteral("FT930 iface %1").arg(ch.interfaceNumber);
+            switch (ch.interfaceNumber) {
+            case 0: label = QStringLiteral("FT930 UART0"); break;
+            case 1: label = QStringLiteral("FT930 UART1"); break;
+            case 2: label = QStringLiteral("FT930 UART2"); break;
+            case 3:
+                label = QStringLiteral("FT930 I2C/UART3/SPI");
+                i2cPort = QStringLiteral("ftdi:%1").arg(ch.interfaceNumber);
+                break;
+            }
+            ui->portComboBox->addItem(label, QStringLiteral("ftdi:%1").arg(ch.interfaceNumber));
+            sawFt930Port = true;
+        }
+        if (!channels.isEmpty()) {
+            qDebug() << "MainWindow: FT930 has no tty (kernel: unknown device type 0x2500),"
+                        " using libusb on" << channels.size() << "interfaces";
+        } else if (ft930OnUsbBus()) {
+            qWarning() << "MainWindow: FT930 is on the USB bus but neither a tty nor libusb "
+                          "could open it — check udev permissions for 0403:603a";
+        }
+        const int libusbIdx = ui->portComboBox->findData(i2cPort);
+        if (libusbIdx >= 0)
+            ui->portComboBox->setCurrentIndex(libusbIdx);
+    }
+#endif
 }
 
 
@@ -271,8 +436,8 @@ void MainWindow::onConnectClicked(){
     }
     else
     {
-        qDebug() << "Connection error:" << m_i2cManager.getSerial()->errorString();
-        QMessageBox::warning(0, "Warning", "Connection error\n" + m_i2cManager.getSerial()->errorString());
+        qDebug() << "Connection error:" << m_i2cManager.lastError();
+        QMessageBox::warning(0, "Warning", "Connection error\n" + m_i2cManager.lastError());
     }
 }
 void MainWindow::onRefreshClicked(){

@@ -4,9 +4,13 @@ I2CM::I2CM(QObject *parent)
     : QObject(parent)
 {
     m_serial = new QSerialPort(this);
+    m_ftdiPoll = new QTimer(this);
+    m_ftdiPoll->setInterval(20);
 
     connect(m_serial, &QSerialPort::readyRead,
             this, &I2CM::onReadyRead);
+    connect(m_ftdiPoll, &QTimer::timeout,
+            this, &I2CM::onFtdiPoll);
 }
 
 I2CM::~I2CM()
@@ -15,17 +19,66 @@ I2CM::~I2CM()
     delete m_serial;
 }
 
-
-
-bool I2CM::openPort(const QString &port, int baudRate)
+QString I2CM::lastError() const
 {
+    if (!m_lastError.isEmpty())
+        return m_lastError;
+    if (m_serial)
+        return m_serial->errorString();
+    return QString();
+}
+
+bool I2CM::openFtdiChannel(int iface, int baudRate)
+{
+    if (m_serial->isOpen())
+        m_serial->close();
+    if (!m_ftdi.open(iface, baudRate)) {
+        m_lastError = m_ftdi.errorString();
+        return false;
+    }
+    m_buffer.clear();
+    m_ftdiPoll->start();
+    return true;
+}
+
+bool I2CM::openSerialPort(const QString &port, int baudRate)
+{
+    m_ftdiPoll->stop();
+    m_ftdi.close();
     m_serial->setPortName(port);
-    m_serial->setBaudRate(baudRate);
+    if (!m_serial->open(QIODevice::ReadWrite)) {
+        m_lastError = m_serial->errorString();
+        return false;
+    }
+
+    /* applied on the open handle: a custom baud rate set beforehand
+     * is silently dropped by the Linux driver */
+    if (!m_serial->setBaudRate(baudRate))
+        qWarning() << "I2CM: baudrate" << baudRate << "rejected:" << m_serial->errorString();
     m_serial->setDataBits(QSerialPort::Data8);
     m_serial->setParity(QSerialPort::NoParity);
     m_serial->setStopBits(QSerialPort::OneStop);
     m_serial->setFlowControl(QSerialPort::NoFlowControl);
-    return m_serial->open(QIODevice::ReadWrite);
+    m_serial->setDataTerminalReady(true);
+    m_serial->setRequestToSend(false);
+    m_serial->clear();
+    m_buffer.clear();
+    return true;
+}
+
+bool I2CM::openPort(const QString &port, int baudRate)
+{
+    m_lastError.clear();
+    if (port.startsWith(QStringLiteral("ftdi:"))) {
+        bool ok = false;
+        const int iface = port.mid(QStringLiteral("ftdi:").size()).toInt(&ok);
+        if (!ok) {
+            m_lastError = QStringLiteral("bad FTDI channel %1").arg(port);
+            return false;
+        }
+        return openFtdiChannel(iface, baudRate);
+    }
+    return openSerialPort(port, baudRate);
 }
 
 void I2CM::parseData(const QVector<quint8> &line)
@@ -93,23 +146,31 @@ void I2CM::parseData(const QVector<quint8> &line)
 
 void I2CM::disconnect()
 {
+    m_ftdiPoll->stop();
+    m_ftdi.close();
     if (m_serial->isOpen())
         m_serial->close();
 }
 
 bool I2CM::isConnected() const // checks connection
 {
-    return m_serial->isOpen();
+    return m_ftdi.isOpen() || m_serial->isOpen();
 }
 
 void I2CM::sendData(const QByteArray &data)
 {
-    if (isConnected()) {
-        qDebug() << "Sending data, current baudrate:" << m_serial->baudRate();
-        m_serial->write(data);
-        m_serial->flush();
+    if (!isConnected())
+        return;
+    if (m_ftdi.isOpen()) {
+        qDebug() << "Sending data via FTDI USB, bytes:" << data.size();
+        m_ftdi.write(data);
         emit dataSent(data);
+        return;
     }
+    qDebug() << "Sending data, current baudrate:" << m_serial->baudRate();
+    m_serial->write(data);
+    m_serial->flush();
+    emit dataSent(data);
 }
 
 void I2CM::writeRegister(const QByteArray &data) // unnecessary in v2.0
@@ -130,10 +191,7 @@ void I2CM::writeRegister(const QByteArray &data) // unnecessary in v2.0
         return;
     }
 
-    m_serial->write(command);
-    m_serial->flush();
-
-    emit dataSent(command);
+    sendData(command);
 
     // to hex
     QString hex;
@@ -165,9 +223,24 @@ void I2CM::writeRegister(const QByteArray &data) // unnecessary in v2.0
 //     m_buffer.remove(0, packet.size());
 // }
 
+void I2CM::onFtdiPoll()
+{
+    if (!m_ftdi.isOpen()) {
+        m_ftdiPoll->stop();
+        return;
+    }
+    const QByteArray chunk = m_ftdi.readAvailable();
+    if (!chunk.isEmpty())
+        handleIncoming(chunk);
+}
+
 void I2CM::onReadyRead()
 {
-    QByteArray data = m_serial->readAll(); // get everything has come
+    handleIncoming(m_serial->readAll());
+}
+
+void I2CM::handleIncoming(const QByteArray &data)
+{
     m_buffer.append(data);
 
     // Login received data until buffer hasn't got strings

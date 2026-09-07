@@ -6,7 +6,7 @@ GraphWindow::GraphWindow(QWidget *parent, I2CM *i2cm_manager)
     , m_chartsManager(new ChartsManager(this, i2cm_manager))
     , m_timer(new QTimer(this))
     , m_timeCounter(0)
-    , m_address(153)
+    , m_address(0x4C)
     , m_reg(0)
 
     , m_statFlag(false)
