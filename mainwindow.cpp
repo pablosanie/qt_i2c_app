@@ -108,6 +108,26 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+/* Cheching is this port a AT I2C */
+static bool isAtI2CPort(const QString &portName, int baud){
+    QSerialPort sp;
+    sp.setPortName(portName);
+    sp.setBaudRate(baud);
+    sp.setDataBits(QSerialPort::Data8);
+    sp.setParity(QSerialPort::NoParity);
+    sp.setStopBits(QSerialPort::OneStop);
+    if(!sp.open(QIODevice::ReadWrite))return false;
+    sp.write("AT\r\n");
+    sp.flush();
+    if(!sp.waitForReadyRead(300)){
+        sp.close();
+        return false;
+    }
+    const QByteArray ans = sp.readAll();
+    sp.close();
+    return ans.contains("OK");
+}
+
 void MainWindow::populatePorts()
 {
     ui->portComboBox->clear();
@@ -123,14 +143,18 @@ void MainWindow::populatePorts()
             else if (sn.endsWith("C")) label += " (UART2)";
             else if (sn.endsWith("D")) {
                 label += " (I2C/UART3/SPI)";
-                i2cPort = info.portName(); // для выбора храни чистый COM!
+                i2cPort = info.portName(); // save COM to change
+            }
+            else if (isAtI2CPort(info.portName(), m_baudRate)) {
+                label += " (I2C)";
+                i2cPort = info.portName();
             }
         }
-        // в combo: текст красивый, data = реальный COM
+        // in combo: undestandable text, data = real COM
         ui->portComboBox->addItem(label, info.portName());
     }
     if (!i2cPort.isEmpty()) {
-        // выбрать по data, не по тексту
+        // select by data, nope by text
         const int idx = ui->portComboBox->findData(i2cPort);
         if (idx >= 0)
             ui->portComboBox->setCurrentIndex(idx);
